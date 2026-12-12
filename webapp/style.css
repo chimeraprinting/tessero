@@ -15,7 +15,7 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
     --canvas: #F1F4FA;
     --surface: #FFFFFF;
     --raised: #FFFFFF;
@@ -27,6 +27,20 @@
     --pro: #0C855C;
     --danger: #B3261E;
   }
+}
+
+/* Tema scelto a mano nelle impostazioni: vince su quello del telefono. */
+:root[data-theme="light"] {
+  --canvas: #F1F4FA;
+  --surface: #FFFFFF;
+  --raised: #FFFFFF;
+  --line: #D7DFEC;
+  --text: #0F1A2B;
+  --text2: #56677F;
+  --accent: #2455E8;
+  --accent-soft: #E3EAFE;
+  --pro: #0C855C;
+  --danger: #B3261E;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -220,4 +234,48 @@ body {
   bottom: calc(28px + var(--safe-bottom)); margin: 0;
   background: rgba(0,0,0,.65); color: #fff; padding: 11px 18px;
   border-radius: 14px; font-size: 15px; text-align: center; max-width: 86vw;
+}
+
+/* Come vedere le carte */
+.grid.l-three { grid-template-columns: repeat(3, 1fr); }
+.grid.l-two { grid-template-columns: repeat(2, 1fr); }
+.grid.l-list { grid-template-columns: 1fr; }
+
+/* Con tre per riga la carta e' stretta: l'etichetta non ci sta. */
+.grid.l-three .tile { min-height: 92px; padding: 11px; }
+.grid.l-three .tile .pill { display: none; }
+.grid.l-three .tile .tname { font-size: 13px; }
+.grid.l-three .tile .logo { height: 20px; }
+
+/* In elenco la carta diventa una riga bassa e larga. */
+.grid.l-list .tile {
+  min-height: 0; flex-direction: row; align-items: center; gap: 12px;
+  padding: 12px 14px;
+}
+.grid.l-list .tile .logo { height: 30px; width: 54px; flex: 0 0 54px; }
+.grid.l-list .tile .tname { flex: 1; -webkit-line-clamp: 1; font-size: 16px; }
+.grid.l-list .tile .tcode { flex: 0 0 auto; max-width: 38%; }
+.grid.l-list .tile .pill { align-self: center; }
+
+/* Impostazioni */
+.settings-body {
+  flex: 1; overflow-y: auto;
+  padding: 16px 16px calc(40px + var(--safe-bottom));
+  display: flex; flex-direction: column; gap: 20px;
+}
+.settings-body .group {
+  margin: 4px 0 -8px; font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px; color: var(--text2);
+}
+.segmented { display: flex; gap: 8px; }
+.segmented.vertical { flex-direction: column; }
+.segmented button {
+  flex: 1; font: inherit; font-size: 15px; cursor: pointer;
+  padding: 11px 10px; min-height: 46px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--text);
+}
+.segmented button.on {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  font-weight: 600;
 }

@@ -38,6 +38,52 @@ const JSBARCODE = {
 const TAVOLOZZA = ['#3B7BFF', '#35CE8D', '#F2574B', '#FFB020', '#A463F2',
                    '#0097A7', '#EE7D00', '#E5405E', '#5B6B7F', '#1F8A4C'];
 
+// ---------- preferenze di questo dispositivo ----------
+//
+// Tema, disposizione e ordine valgono sul singolo dispositivo, come
+// nell'app Android: non salgono sull'account. Le carte, quelle si'.
+const CHIAVE_PREF = 'tessero.prefs';
+const CHIAVE_USO = 'tessero.ultimouso';
+
+const PREF_DEFAULT = { theme: 'system', layout: 'two', sort: 'name', accent: null };
+let pref = { ...PREF_DEFAULT };
+let ultimoUso = {};
+
+function leggiLocale(chiave, fallback) {
+  try {
+    const v = localStorage.getItem(chiave);
+    return v ? { ...fallback, ...JSON.parse(v) } : { ...fallback };
+  } catch (e) {
+    return { ...fallback };
+  }
+}
+
+function scriviLocale(chiave, valore) {
+  try { localStorage.setItem(chiave, JSON.stringify(valore)); } catch (e) { /* pazienza */ }
+}
+
+pref = leggiLocale(CHIAVE_PREF, PREF_DEFAULT);
+ultimoUso = leggiLocale(CHIAVE_USO, {});
+
+function applicaTema() {
+  const r = document.documentElement;
+  if (pref.theme === 'system') r.removeAttribute('data-theme');
+  else r.setAttribute('data-theme', pref.theme);
+  if (pref.accent) {
+    r.style.setProperty('--accent', pref.accent);
+    r.style.setProperty('--accent-soft', pref.accent + '26');
+  } else {
+    r.style.removeProperty('--accent');
+    r.style.removeProperty('--accent-soft');
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.content = getComputedStyle(r).getPropertyValue('--canvas').trim() || '#0C1220';
+  }
+}
+
+applicaTema();
+
 let utente = null;
 let walletId = null;
 let carte = [];
@@ -102,7 +148,7 @@ function avviso(testo) {
 }
 
 function mostra(schermata) {
-  ['login', 'wallet', 'card', 'editor', 'profile', 'scanner'].forEach((s) => {
+  ['login', 'wallet', 'card', 'editor', 'profile', 'scanner', 'settings'].forEach((s) => {
     $(s).classList.toggle('hidden', s !== schermata);
   });
 }
@@ -173,7 +219,7 @@ async function apriPortafoglio() {
         if (typeof v.name !== 'string' || typeof v.code !== 'string') return;
         carte.push({ id: d.id, ...v });
       });
-      carte.sort((a, b) => a.name.localeCompare(b.name, 'it'));
+      ordina();
       disegnaTag();
       disegnaGriglia();
       $('sync-state').textContent =
@@ -226,6 +272,21 @@ function disegnaTag() {
   });
 }
 
+// L'ordine scelto nelle impostazioni.
+function ordina() {
+  carte.sort((a, b) => {
+    if (pref.sort === 'added') {
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    }
+    if (pref.sort === 'recent') {
+      const ua = ultimoUso[a.id] || 0;
+      const ub = ultimoUso[b.id] || 0;
+      if (ua !== ub) return ub - ua;
+    }
+    return a.name.localeCompare(b.name, 'it');
+  });
+}
+
 function disegnaGriglia() {
   const q = normalizza($('search').value);
   const viste = carte.filter((c) => {
@@ -237,6 +298,7 @@ function disegnaGriglia() {
   });
 
   const g = $('grid');
+  g.className = 'grid l-' + pref.layout;
   g.innerHTML = '';
   $('empty').classList.toggle('hidden', viste.length > 0);
   viste.forEach((c) => {
@@ -269,6 +331,8 @@ async function apriCarta(id) {
   const c = carte.find((x) => x.id === id);
   if (!c) return;
   apertaId = id;
+  ultimoUso[c.id] = Date.now();
+  scriviLocale(CHIAVE_USO, ultimoUso);
   $('card-title').textContent = c.name;
   $('card-note').textContent = c.note || '';
   const svg = $('barcode');
@@ -528,8 +592,70 @@ function disegnaProfilo() {
 $('btn-profile').onclick = () => mostra('profile');
 
 document.querySelectorAll('[data-close]').forEach((b) => {
-  b.onclick = () => { lasciaSpegnere(); chiudiFotocamera(); mostra('wallet'); };
+  b.onclick = () => {
+    lasciaSpegnere();
+    chiudiFotocamera();
+    mostra(b.dataset.close === 'settings' ? 'profile' : 'wallet');
+  };
 });
+
+// ---------- impostazioni ----------
+
+// Tre file di pulsanti che si comportano allo stesso modo: si accende quello
+// scelto e si salva subito, senza tasto "conferma".
+function gruppo(id, chiave, dopo) {
+  const box = $(id);
+  const aggiorna = () => {
+    box.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('on', b.dataset.v === pref[chiave]);
+    });
+  };
+  box.querySelectorAll('button').forEach((b) => {
+    b.onclick = () => {
+      pref[chiave] = b.dataset.v;
+      scriviLocale(CHIAVE_PREF, pref);
+      aggiorna();
+      if (dopo) dopo();
+    };
+  });
+  aggiorna();
+}
+
+function disegnaImpostazioni() {
+  gruppo('set-theme', 'theme', applicaTema);
+  gruppo('set-layout', 'layout', disegnaGriglia);
+  gruppo('set-sort', 'sort', () => { ordina(); disegnaGriglia(); });
+
+  const box = $('set-accent');
+  box.innerHTML = '';
+  const auto = document.createElement('button');
+  auto.type = 'button';
+  auto.className = 'auto' + (pref.accent ? '' : ' on');
+  auto.textContent = 'auto';
+  auto.title = 'Colore di Tessero';
+  auto.onclick = () => {
+    pref.accent = null;
+    scriviLocale(CHIAVE_PREF, pref);
+    applicaTema();
+    disegnaImpostazioni();
+  };
+  box.appendChild(auto);
+  TAVOLOZZA.forEach((hex) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.background = hex;
+    b.className = pref.accent === hex ? 'on' : '';
+    b.onclick = () => {
+      pref.accent = hex;
+      scriviLocale(CHIAVE_PREF, pref);
+      applicaTema();
+      disegnaImpostazioni();
+    };
+    box.appendChild(b);
+  });
+}
+
+$('btn-settings').onclick = () => { disegnaImpostazioni(); mostra('settings'); };
 
 // ---------- avvio ----------
 

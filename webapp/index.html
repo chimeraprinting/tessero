@@ -103,6 +103,7 @@
     <p id="profile-name" class="profile-name"></p>
     <p id="profile-mail" class="muted small"></p>
     <p id="sync-state" class="muted small"></p>
+    <button id="btn-settings" class="btn">Impostazioni</button>
     <div class="card-box">
       <p class="small"><strong>Cosa non c'&egrave; qui.</strong> L'avviso di vicinanza al negozio, il widget e la
       luminosit&agrave; automatica funzionano solo nell'app Android: una pagina web non pu&ograve; farli.
@@ -124,6 +125,56 @@
     <video id="scan-video" playsinline muted autoplay></video>
     <div class="scan-guide"><span></span></div>
     <p id="scan-msg" class="scan-msg">Avvicina il codice a barre della tessera.</p>
+  </div>
+</section>
+
+
+<!-- IMPOSTAZIONI -->
+<section id="settings" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" data-close="settings">&larr;</button>
+    <span class="topbar-title">Impostazioni</span>
+    <span class="icon-btn" aria-hidden="true"></span>
+  </header>
+  <div class="settings-body">
+    <h2 class="group">Aspetto</h2>
+
+    <div class="field">
+      <span class="field-label">Tema</span>
+      <div class="segmented" id="set-theme">
+        <button type="button" data-v="system">Come il telefono</button>
+        <button type="button" data-v="light">Chiaro</button>
+        <button type="button" data-v="dark">Scuro</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Colore dell'app</span>
+      <div class="colors" id="set-accent"></div>
+    </div>
+
+    <h2 class="group">Le carte</h2>
+
+    <div class="field">
+      <span class="field-label">Come vedere le carte</span>
+      <div class="segmented" id="set-layout">
+        <button type="button" data-v="list">Elenco</button>
+        <button type="button" data-v="two">Due per riga</button>
+        <button type="button" data-v="three">Tre per riga</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Ordina le carte</span>
+      <div class="segmented vertical" id="set-sort">
+        <button type="button" data-v="recent">Usate di recente</button>
+        <button type="button" data-v="name">Nome del negozio</button>
+        <button type="button" data-v="added">Aggiunte di recente</button>
+      </div>
+    </div>
+
+    <p class="muted small">Queste scelte valgono su questo dispositivo, come
+    nell'app del telefono: le carte invece restano allineate ovunque.</p>
   </div>
 </section>
 
