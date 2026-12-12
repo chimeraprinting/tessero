@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0C1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tessero">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Tessero</title>
+</head>
+<body>
+
+<!-- ACCESSO -->
+<section id="login" class="screen">
+  <div class="login-box">
+    <img src="icon-192.png" alt="" class="login-mark">
+    <h1>Tessero</h1>
+    <p class="muted">Le tue carte fedelt&agrave;, sempre con te.</p>
+    <button id="btn-login" class="btn btn-primary">Accedi con Google</button>
+    <p class="muted small" id="login-note">Usa lo stesso account del telefono: ritrovi le stesse carte.</p>
+  </div>
+</section>
+
+<!-- PORTAFOGLIO -->
+<section id="wallet" class="screen hidden">
+  <header class="topbar">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Cerca una carta" autocomplete="off">
+    </div>
+    <button id="btn-profile" class="avatar" title="Profilo"></button>
+  </header>
+  <div id="tags" class="tags"></div>
+  <main id="grid" class="grid"></main>
+  <p id="empty" class="empty hidden">Nessuna carta.<br><span class="muted small">Tocca + per aggiungerne una.</span></p>
+  <button id="btn-add" class="fab" title="Aggiungi carta">+</button>
+</section>
+
+<!-- CASSA -->
+<section id="card" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" data-close="card">&larr;</button>
+    <span id="card-title" class="topbar-title"></span>
+    <button id="btn-edit" class="icon-btn" title="Modifica">&#9998;</button>
+  </header>
+  <div class="checkout">
+    <div id="barcode-box" class="barcode-box">
+      <svg id="barcode"></svg>
+      <div id="qrbox" class="qrbox hidden"></div>
+      <p id="code-text" class="code-text"></p>
+    </div>
+    <p id="card-note" class="note"></p>
+  </div>
+</section>
+
+<!-- EDITOR -->
+<section id="editor" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" data-close="editor">&times;</button>
+    <span id="editor-title" class="topbar-title">Nuova carta</span>
+    <button id="btn-save" class="text-btn">Salva</button>
+  </header>
+  <form id="form" class="form" autocomplete="off">
+    <label>Negozio
+      <input id="f-name" list="retailers" placeholder="Es. Esselunga" required>
+      <datalist id="retailers"></datalist>
+    </label>
+    <label>Numero della tessera
+      <input id="f-code" inputmode="text" placeholder="Il codice sotto le barre" required>
+    </label>
+    <button type="button" id="btn-scan" class="btn">Inquadra il codice con la fotocamera</button>
+    <label>Tipo di codice
+      <select id="f-format"></select>
+    </label>
+    <label>Etichetta
+      <input id="f-tag" list="tags-list" placeholder="Spesa, Casa, Lavoro...">
+      <datalist id="tags-list"></datalist>
+    </label>
+    <label>Nota
+      <textarea id="f-note" rows="2" placeholder="Facoltativa"></textarea>
+    </label>
+    <div class="field">
+      <span class="field-label">Colore</span>
+      <div id="colors" class="colors"></div>
+    </div>
+    <p id="form-error" class="error hidden"></p>
+    <button type="button" id="btn-delete" class="btn btn-danger hidden">Elimina questa carta</button>
+  </form>
+</section>
+
+<!-- PROFILO -->
+<section id="profile" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" data-close="profile">&larr;</button>
+    <span class="topbar-title">Account</span>
+    <span class="icon-btn" aria-hidden="true"></span>
+  </header>
+  <div class="profile-body">
+    <div id="profile-avatar" class="avatar big"></div>
+    <p id="profile-name" class="profile-name"></p>
+    <p id="profile-mail" class="muted small"></p>
+    <p id="sync-state" class="muted small"></p>
+    <div class="card-box">
+      <p class="small"><strong>Cosa non c'&egrave; qui.</strong> L'avviso di vicinanza al negozio, il widget e la
+      luminosit&agrave; automatica funzionano solo nell'app Android: una pagina web non pu&ograve; farli.
+      Tutto il resto &egrave; identico e si allinea da solo con il telefono.</p>
+    </div>
+    <button id="btn-logout" class="btn">Esci dall'account</button>
+  </div>
+</section>
+
+
+<!-- FOTOCAMERA -->
+<section id="scanner" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" id="scan-close">&times;</button>
+    <span class="topbar-title">Inquadra il codice</span>
+    <button class="icon-btn" id="scan-torch" title="Torcia" hidden>&#9728;</button>
+  </header>
+  <div class="scan-stage">
+    <video id="scan-video" playsinline muted autoplay></video>
+    <div class="scan-guide"><span></span></div>
+    <p id="scan-msg" class="scan-msg">Avvicina il codice a barre della tessera.</p>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
