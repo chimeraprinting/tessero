@@ -1,0 +1,1951 @@
+[
+ {
+  "name": "A&O",
+  "slug": "a-o",
+  "aliases": [],
+  "domain": "a-o.it",
+  "logo": null,
+  "color": "#0097A7",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Acqua & Sapone",
+  "slug": "acqua-sapone",
+  "aliases": [],
+  "domain": "acquaesapone.it",
+  "logo": "assets/logos/acqua-sapone.png",
+  "color": "#AD1457",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Adidas",
+  "slug": "adidas",
+  "aliases": [],
+  "domain": "adidas.it",
+  "logo": "assets/logos/adidas.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Aldi",
+  "slug": "aldi",
+  "aliases": [],
+  "domain": "aldi.it",
+  "logo": "assets/logos/aldi.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Alice Pizza",
+  "slug": "alice-pizza",
+  "aliases": [],
+  "domain": "alicepizza.it",
+  "logo": null,
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Alì",
+  "slug": "ali",
+  "aliases": [],
+  "domain": "alisupermercati.it",
+  "logo": "assets/logos/ali.png",
+  "color": "#EE7D00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Amen",
+  "slug": "amen",
+  "aliases": [],
+  "domain": "amencollection.com",
+  "logo": "assets/logos/amen.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Anytime Fitness",
+  "slug": "anytime-fitness",
+  "aliases": [],
+  "domain": "anytimefitness.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Arcaplanet",
+  "slug": "arcaplanet",
+  "aliases": [],
+  "domain": "arcaplanet.it",
+  "logo": null,
+  "color": "#E65100",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Ard Discount",
+  "slug": "ard-discount",
+  "aliases": [],
+  "domain": "arddiscount.it",
+  "logo": "assets/logos/ard-discount.png",
+  "color": "#123E8E",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "AW LAB",
+  "slug": "aw-lab",
+  "aliases": [],
+  "domain": "aw-lab.com",
+  "logo": "assets/logos/aw-lab.png",
+  "color": "#003CA4",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Basic-Fit",
+  "slug": "basic-fit",
+  "aliases": [],
+  "domain": "basic-fit.com",
+  "logo": "assets/logos/basic-fit.png",
+  "color": "#FE7000",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Bata",
+  "slug": "bata",
+  "aliases": [],
+  "domain": "bata.com",
+  "logo": "assets/logos/bata.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bauzaar",
+  "slug": "bauzaar",
+  "aliases": [],
+  "domain": "bauzaar.it",
+  "logo": "assets/logos/bauzaar.png",
+  "color": "#FB4834",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Benetton",
+  "slug": "benetton",
+  "aliases": [],
+  "domain": "benetton.com",
+  "logo": "assets/logos/benetton.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bennet",
+  "slug": "bennet",
+  "aliases": [],
+  "domain": "bennet.com",
+  "logo": "assets/logos/bennet.png",
+  "color": "#E20512",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "BENU Farmacia",
+  "slug": "benu-farmacia",
+  "aliases": [],
+  "domain": "benufarma.it",
+  "logo": "assets/logos/benu-farmacia.png",
+  "color": "#58A518",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Bimbostore",
+  "slug": "bimbostore",
+  "aliases": [],
+  "domain": "bimbostore.com",
+  "logo": "assets/logos/bimbostore.png",
+  "color": "#B5353C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bluespirit",
+  "slug": "bluespirit",
+  "aliases": [],
+  "domain": "bluespirit.com",
+  "logo": null,
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bottega Verde",
+  "slug": "bottega-verde",
+  "aliases": [],
+  "domain": "bottegaverde.it",
+  "logo": null,
+  "color": "#AD1457",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Brico io",
+  "slug": "brico-io",
+  "aliases": [
+   "bricoio"
+  ],
+  "domain": null,
+  "logo": "assets/logos/brico-io.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bricocenter",
+  "slug": "bricocenter",
+  "aliases": [
+   "bricocenter",
+   "brico center"
+  ],
+  "domain": "bricocenter.it",
+  "logo": "assets/logos/bricocenter.png",
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Bricofer",
+  "slug": "bricofer",
+  "aliases": [],
+  "domain": "bricofer.it",
+  "logo": "assets/logos/bricofer.png",
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "C&A",
+  "slug": "c-a",
+  "aliases": [],
+  "domain": "c-and-a.com",
+  "logo": "assets/logos/c-a.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "C+C Cash & Carry",
+  "slug": "c-c-cash-carry",
+  "aliases": [],
+  "domain": "cc-cash.it",
+  "logo": null,
+  "color": "#E65100",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Caddy's",
+  "slug": "caddy-s",
+  "aliases": [],
+  "domain": "caddys.it",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Cadoro",
+  "slug": "cadoro",
+  "aliases": [],
+  "domain": "cadoro.it",
+  "logo": "assets/logos/cadoro.png",
+  "color": "#17362A",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Calliope",
+  "slug": "calliope",
+  "aliases": [],
+  "domain": "calliope.style",
+  "logo": null,
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Carrefour",
+  "slug": "carrefour",
+  "aliases": [
+   "carrefour"
+  ],
+  "domain": "carrefour.it",
+  "logo": "assets/logos/carrefour.png",
+  "color": "#005AAC",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Casa",
+  "slug": "casa",
+  "aliases": [],
+  "domain": "casashops.com",
+  "logo": null,
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Chicco",
+  "slug": "chicco",
+  "aliases": [],
+  "domain": "chicco.it",
+  "logo": "assets/logos/chicco.png",
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Cigierre",
+  "slug": "cigierre",
+  "aliases": [],
+  "domain": "cigierre.com",
+  "logo": "assets/logos/cigierre.png",
+  "color": "#2D0F0D",
+  "onColor": "#FFFFFF",
+  "chip": false
+ },
+ {
+  "name": "Cisalfa Sport",
+  "slug": "cisalfa-sport",
+  "aliases": [],
+  "domain": "cisalfasport.it",
+  "logo": "assets/logos/cisalfa-sport.png",
+  "color": "#020202",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Coin",
+  "slug": "coin",
+  "aliases": [],
+  "domain": "coin.it",
+  "logo": "assets/logos/coin.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Coincasa",
+  "slug": "coincasa",
+  "aliases": [],
+  "domain": "coincasa.it",
+  "logo": null,
+  "color": "#E65100",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Comet",
+  "slug": "comet",
+  "aliases": [],
+  "domain": "comet.it",
+  "logo": "assets/logos/comet.png",
+  "color": "#FEF200",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Conad",
+  "slug": "conad",
+  "aliases": [
+   "conad"
+  ],
+  "domain": "conad.it",
+  "logo": "assets/logos/conad.png",
+  "color": "#E20614",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Coop",
+  "slug": "coop",
+  "aliases": [
+   "coop",
+   "ipercoop"
+  ],
+  "domain": "coop.it",
+  "logo": "assets/logos/coop.png",
+  "color": "#E30513",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Cotton & Silk",
+  "slug": "cotton-silk",
+  "aliases": [],
+  "domain": "cottonsilk.it",
+  "logo": null,
+  "color": "#C2185B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Crai",
+  "slug": "crai",
+  "aliases": [],
+  "domain": "crai-supermercati.it",
+  "logo": "assets/logos/crai.png",
+  "color": "#C2185B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Decathlon",
+  "slug": "decathlon",
+  "aliases": [],
+  "domain": "decathlon.it",
+  "logo": "assets/logos/decathlon.png",
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Decò",
+  "slug": "deco",
+  "aliases": [],
+  "domain": "decosupermercati.it",
+  "logo": "assets/logos/deco.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Despar",
+  "slug": "despar",
+  "aliases": [],
+  "domain": "despar.it",
+  "logo": "assets/logos/despar.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Despar Nord",
+  "slug": "despar-nord",
+  "aliases": [],
+  "domain": "despar.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Dhomus",
+  "slug": "dhomus",
+  "aliases": [],
+  "domain": "dhomuscasa.it",
+  "logo": "assets/logos/dhomus.png",
+  "color": "#232045",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Douglas",
+  "slug": "douglas",
+  "aliases": [],
+  "domain": "douglas.it",
+  "logo": "assets/logos/douglas.png",
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "DPiù",
+  "slug": "dpiu",
+  "aliases": [],
+  "domain": "dpiu.it",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Dr.Max",
+  "slug": "dr-max",
+  "aliases": [],
+  "domain": "drmax.it",
+  "logo": "assets/logos/dr-max.png",
+  "color": "#78BE20",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Eataly",
+  "slug": "eataly",
+  "aliases": [],
+  "domain": "eataly.net",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Elena Mirò",
+  "slug": "elena-miro",
+  "aliases": [],
+  "domain": "elenamiro.com",
+  "logo": "assets/logos/elena-miro.png",
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Emisfero",
+  "slug": "emisfero",
+  "aliases": [],
+  "domain": "emisfero.eu",
+  "logo": null,
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Eni",
+  "slug": "eni",
+  "aliases": [],
+  "domain": "eni.com",
+  "logo": "assets/logos/eni.png",
+  "color": "#00695C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Esselunga",
+  "slug": "esselunga",
+  "aliases": [
+   "esselunga",
+   "fidaty",
+   "fìdaty"
+  ],
+  "domain": "esselunga.it",
+  "logo": "assets/logos/esselunga.png",
+  "color": "#00205B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Esso",
+  "slug": "esso",
+  "aliases": [],
+  "domain": "esso.it",
+  "logo": "assets/logos/esso.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Eurospar",
+  "slug": "eurospar",
+  "aliases": [],
+  "domain": "despar.it",
+  "logo": "assets/logos/eurospar.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Eurospin",
+  "slug": "eurospin",
+  "aliases": [
+   "eurospin"
+  ],
+  "domain": "eurospin.it",
+  "logo": "assets/logos/eurospin.png",
+  "color": "#0D79BE",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Expert",
+  "slug": "expert",
+  "aliases": [],
+  "domain": "expert.it",
+  "logo": "assets/logos/expert.png",
+  "color": "#E95809",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Falconeri",
+  "slug": "falconeri",
+  "aliases": [],
+  "domain": "falconeri.com",
+  "logo": null,
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Famila",
+  "slug": "famila",
+  "aliases": [
+   "famila"
+  ],
+  "domain": "famila.it",
+  "logo": "assets/logos/famila.png",
+  "color": "#E65300",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Feltrinelli",
+  "slug": "feltrinelli",
+  "aliases": [],
+  "domain": "lafeltrinelli.it",
+  "logo": "assets/logos/feltrinelli.png",
+  "color": "#17362A",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Fiorella Rubino",
+  "slug": "fiorella-rubino",
+  "aliases": [],
+  "domain": "fiorellarubino.com",
+  "logo": null,
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "FitActive",
+  "slug": "fitactive",
+  "aliases": [],
+  "domain": "fitactive.it",
+  "logo": "assets/logos/fitactive.png",
+  "color": "#F7931E",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Foot Locker",
+  "slug": "foot-locker",
+  "aliases": [],
+  "domain": "footlocker.it",
+  "logo": "assets/logos/foot-locker.png",
+  "color": "#0E1111",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "GameStop",
+  "slug": "gamestop",
+  "aliases": [],
+  "domain": "gamestop.it",
+  "logo": "assets/logos/gamestop.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Gardenia",
+  "slug": "gardenia",
+  "aliases": [],
+  "domain": "lagardenia.com",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Geox",
+  "slug": "geox",
+  "aliases": [],
+  "domain": "geox.com",
+  "logo": "assets/logos/geox.png",
+  "color": "#020202",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Giunti al Punto",
+  "slug": "giunti-al-punto",
+  "aliases": [],
+  "domain": "giuntialpunto.it",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Goldenpoint",
+  "slug": "goldenpoint",
+  "aliases": [],
+  "domain": "goldenpoint.com",
+  "logo": "assets/logos/goldenpoint.png",
+  "color": "#EF6C00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "H&M",
+  "slug": "h-m",
+  "aliases": [],
+  "domain": "hm.com",
+  "logo": "assets/logos/h-m.png",
+  "color": "#CC1F25",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "H&M Home",
+  "slug": "h-m-home",
+  "aliases": [],
+  "domain": "hm.com",
+  "logo": null,
+  "color": "#00695C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Happy Casa Store",
+  "slug": "happy-casa-store",
+  "aliases": [],
+  "domain": "happycasastore.it",
+  "logo": null,
+  "color": "#0097A7",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "IBS",
+  "slug": "ibs",
+  "aliases": [],
+  "domain": "ibs.it",
+  "logo": "assets/logos/ibs.png",
+  "color": "#17362A",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Idea Bellezza",
+  "slug": "idea-bellezza",
+  "aliases": [],
+  "domain": "ideabellezza.it",
+  "logo": "assets/logos/idea-bellezza.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "IKEA",
+  "slug": "ikea",
+  "aliases": [],
+  "domain": "ikea.com",
+  "logo": "assets/logos/ikea.png",
+  "color": "#FEDA00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Il Gigante",
+  "slug": "il-gigante",
+  "aliases": [],
+  "domain": "ilgigante.net",
+  "logo": null,
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Il Sogno",
+  "slug": "il-sogno",
+  "aliases": [],
+  "domain": "",
+  "logo": null,
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "In's Mercato",
+  "slug": "in-s-mercato",
+  "aliases": [],
+  "domain": "insmercato.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Interspar",
+  "slug": "interspar",
+  "aliases": [],
+  "domain": "despar.it",
+  "logo": null,
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Intersport",
+  "slug": "intersport",
+  "aliases": [],
+  "domain": "intersport.it",
+  "logo": "assets/logos/intersport.png",
+  "color": "#C62828",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Intimissimi",
+  "slug": "intimissimi",
+  "aliases": [],
+  "domain": "intimissimi.com",
+  "logo": "assets/logos/intimissimi.png",
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "IP",
+  "slug": "ip",
+  "aliases": [],
+  "domain": "ip.gruppoapi.com",
+  "logo": null,
+  "color": "#AD1457",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Iper La grande i",
+  "slug": "iper-la-grande-i",
+  "aliases": [
+   "Iper"
+  ],
+  "domain": "iper.it",
+  "logo": "assets/logos/iper-la-grande-i.png",
+  "color": "#3949AB",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Iperbimbo",
+  "slug": "iperbimbo",
+  "aliases": [],
+  "domain": "iperbimbo.it",
+  "logo": null,
+  "color": "#F39200",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "IperSoap",
+  "slug": "ipersoap",
+  "aliases": [],
+  "domain": "ipersoap.com",
+  "logo": null,
+  "color": "#00695C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "JD Sports",
+  "slug": "jd-sports",
+  "aliases": [],
+  "domain": "jdsports.it",
+  "logo": null,
+  "color": "#AD1457",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "JYSK",
+  "slug": "jysk",
+  "aliases": [],
+  "domain": "jysk.it",
+  "logo": "assets/logos/jysk.png",
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Kasanova",
+  "slug": "kasanova",
+  "aliases": [],
+  "domain": "kasanova.com",
+  "logo": null,
+  "color": "#455A64",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "KFC",
+  "slug": "kfc",
+  "aliases": [],
+  "domain": "kfc.it",
+  "logo": "assets/logos/kfc.png",
+  "color": "#E11D2C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Kiabi",
+  "slug": "kiabi",
+  "aliases": [],
+  "domain": "kiabi.it",
+  "logo": "assets/logos/kiabi.png",
+  "color": "#040037",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "KIKO Milano",
+  "slug": "kiko-milano",
+  "aliases": [],
+  "domain": "kikocosmetics.com",
+  "logo": "assets/logos/kiko-milano.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "La Feltrinelli",
+  "slug": "la-feltrinelli",
+  "aliases": [],
+  "domain": "lafeltrinelli.it",
+  "logo": "assets/logos/la-feltrinelli.png",
+  "color": "#173529",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "La Piadineria",
+  "slug": "la-piadineria",
+  "aliases": [],
+  "domain": "lapiadineria.com",
+  "logo": null,
+  "color": "#E65100",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "La Saponaria",
+  "slug": "la-saponaria",
+  "aliases": [],
+  "domain": "lasaponaria.it",
+  "logo": "assets/logos/la-saponaria.png",
+  "color": "#B8BB03",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "LEGO",
+  "slug": "lego",
+  "aliases": [],
+  "domain": "lego.com",
+  "logo": "assets/logos/lego.png",
+  "color": "#E90609",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Leroy Merlin",
+  "slug": "leroy-merlin",
+  "aliases": [
+   "leroy merlin",
+   "leroymerlin"
+  ],
+  "domain": "leroymerlin.it",
+  "logo": "assets/logos/leroy-merlin.png",
+  "color": "#3949AB",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Levi's",
+  "slug": "levi-s",
+  "aliases": [],
+  "domain": "levi.com",
+  "logo": "assets/logos/levi-s.png",
+  "color": "#C31220",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Lidl",
+  "slug": "lidl",
+  "aliases": [
+   "lidl"
+  ],
+  "domain": "lidl.it",
+  "logo": "assets/logos/lidl.png",
+  "color": "#FEF000",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Liu Jo",
+  "slug": "liu-jo",
+  "aliases": [],
+  "domain": "liujo.com",
+  "logo": "assets/logos/liu-jo.png",
+  "color": "#1D1D1B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "LloydsFarmacia",
+  "slug": "lloydsfarmacia",
+  "aliases": [],
+  "domain": "lloydsfarmacia.it",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "M.A.",
+  "slug": "m-a",
+  "aliases": [],
+  "domain": "masupermercati.it",
+  "logo": "assets/logos/m-a.png",
+  "color": "#BE1522",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "MAC",
+  "slug": "mac",
+  "aliases": [],
+  "domain": "maccosmetics.it",
+  "logo": "assets/logos/mac.png",
+  "color": "#030303",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Mango",
+  "slug": "mango",
+  "aliases": [],
+  "domain": "shop.mango.com",
+  "logo": "assets/logos/mango.png",
+  "color": "#201F20",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Marionnaud",
+  "slug": "marionnaud",
+  "aliases": [],
+  "domain": "marionnaud.it",
+  "logo": "assets/logos/marionnaud.png",
+  "color": "#7D1F70",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "McDonald's",
+  "slug": "mcdonald-s",
+  "aliases": [],
+  "domain": "mcdonalds.it",
+  "logo": "assets/logos/mcdonald-s.png",
+  "color": "#EF6C00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "McFIT",
+  "slug": "mcfit",
+  "aliases": [],
+  "domain": "mcfit.com",
+  "logo": "assets/logos/mcfit.png",
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "MD",
+  "slug": "md",
+  "aliases": [
+   "md"
+  ],
+  "domain": "mdspa.it",
+  "logo": "assets/logos/md.png",
+  "color": "#FEE922",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "MediaWorld",
+  "slug": "mediaworld",
+  "aliases": [],
+  "domain": "mediaworld.it",
+  "logo": "assets/logos/mediaworld.png",
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Mercatò",
+  "slug": "mercato",
+  "aliases": [],
+  "domain": "mymercato.it",
+  "logo": "assets/logos/mercato.png",
+  "color": "#213383",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Metro",
+  "slug": "metro",
+  "aliases": [],
+  "domain": "metro.it",
+  "logo": "assets/logos/metro.png",
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Midas",
+  "slug": "midas",
+  "aliases": [],
+  "domain": "midas.it",
+  "logo": null,
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Mondadori",
+  "slug": "mondadori",
+  "aliases": [
+   "mondadori store",
+   "libreria mondadori"
+  ],
+  "domain": "mondadoristore.it",
+  "logo": null,
+  "color": "#0B4DA2",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Mondo Convenienza",
+  "slug": "mondo-convenienza",
+  "aliases": [],
+  "domain": "mondoconv.it",
+  "logo": "assets/logos/mondo-convenienza.png",
+  "color": "#F42D2D",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Morellato",
+  "slug": "morellato",
+  "aliases": [],
+  "domain": "morellato.com",
+  "logo": "assets/logos/morellato.png",
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Motivi",
+  "slug": "motivi",
+  "aliases": [],
+  "domain": "motivi.com",
+  "logo": "assets/logos/motivi.png",
+  "color": "#111821",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "NaturaSì",
+  "slug": "naturasi",
+  "aliases": [],
+  "domain": "naturasi.it",
+  "logo": "assets/logos/naturasi.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Naïma",
+  "slug": "naima",
+  "aliases": [],
+  "domain": "naima.it",
+  "logo": "assets/logos/naima.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "New Balance",
+  "slug": "new-balance",
+  "aliases": [],
+  "domain": "newbalance.it",
+  "logo": "assets/logos/new-balance.png",
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Nike",
+  "slug": "nike",
+  "aliases": [],
+  "domain": "nike.com",
+  "logo": "assets/logos/nike.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "OBI",
+  "slug": "obi",
+  "aliases": [
+   "obi"
+  ],
+  "domain": "obi-italia.it",
+  "logo": "assets/logos/obi.png",
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Okaïdi",
+  "slug": "okaidi",
+  "aliases": [],
+  "domain": "okaidi.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Old Wild West",
+  "slug": "old-wild-west",
+  "aliases": [],
+  "domain": "oldwildwest.it",
+  "logo": null,
+  "color": "#EF6C00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Original Marines",
+  "slug": "original-marines",
+  "aliases": [],
+  "domain": "originalmarines.com",
+  "logo": null,
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "OVS",
+  "slug": "ovs",
+  "aliases": [],
+  "domain": "ovs.it",
+  "logo": "assets/logos/ovs.png",
+  "color": "#001425",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Pam",
+  "slug": "pam",
+  "aliases": [],
+  "domain": "pampanorama.it",
+  "logo": "assets/logos/pam.png",
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Pandora",
+  "slug": "pandora",
+  "aliases": [],
+  "domain": "pandora.net",
+  "logo": "assets/logos/pandora.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Panino Giusto",
+  "slug": "panino-giusto",
+  "aliases": [],
+  "domain": "paninogiusto.it",
+  "logo": "assets/logos/panino-giusto.png",
+  "color": "#173529",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Panorama",
+  "slug": "panorama",
+  "aliases": [],
+  "domain": "pampanorama.it",
+  "logo": "assets/logos/panorama.png",
+  "color": "#00796B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Patrizia Pepe",
+  "slug": "patrizia-pepe",
+  "aliases": [],
+  "domain": "patriziapepe.com",
+  "logo": "assets/logos/patrizia-pepe.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "PAYBACK",
+  "slug": "payback",
+  "aliases": [
+   "payback",
+   "pay back"
+  ],
+  "domain": "payback.it",
+  "logo": null,
+  "color": "#0046AA",
+  "onColor": "#FFFFFF",
+  "chip": true,
+  "partners": [
+   "Carrefour",
+   "Q8",
+   "Bricofer",
+   "Mondadori",
+   "Scarpe&Scarpe",
+   "Iperbimbo"
+  ]
+ },
+ {
+  "name": "PENNY",
+  "slug": "penny",
+  "aliases": [
+   "penny"
+  ],
+  "domain": "penny.it",
+  "logo": "assets/logos/penny.png",
+  "color": "#CC1215",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Piazza Italia",
+  "slug": "piazza-italia",
+  "aliases": [],
+  "domain": "piazzaitalia.it",
+  "logo": "assets/logos/piazza-italia.png",
+  "color": "#000000",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Pinalli",
+  "slug": "pinalli",
+  "aliases": [],
+  "domain": "pinalli.it",
+  "logo": "assets/logos/pinalli.png",
+  "color": "#231F20",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "PittaRosso",
+  "slug": "pittarosso",
+  "aliases": [],
+  "domain": "pittarosso.com",
+  "logo": "assets/logos/pittarosso.png",
+  "color": "#D21045",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Poke House",
+  "slug": "poke-house",
+  "aliases": [],
+  "domain": "poke-house.com",
+  "logo": "assets/logos/poke-house.png",
+  "color": "#107D96",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Poli",
+  "slug": "poli",
+  "aliases": [],
+  "domain": "gruppopoli.it",
+  "logo": "assets/logos/poli.png",
+  "color": "#C62828",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Poltronesofà",
+  "slug": "poltronesofa",
+  "aliases": [],
+  "domain": "poltronesofa.com",
+  "logo": null,
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Prenatal",
+  "slug": "prenatal",
+  "aliases": [],
+  "domain": "prenatal.com",
+  "logo": "assets/logos/prenatal.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Primark",
+  "slug": "primark",
+  "aliases": [],
+  "domain": "primark.com",
+  "logo": "assets/logos/primark.png",
+  "color": "#C2185B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Prix",
+  "slug": "prix",
+  "aliases": [],
+  "domain": "prixquality.com",
+  "logo": "assets/logos/prix.png",
+  "color": "#72B913",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Puma",
+  "slug": "puma",
+  "aliases": [],
+  "domain": "puma.com",
+  "logo": "assets/logos/puma.png",
+  "color": "#131313",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Q8",
+  "slug": "q8",
+  "aliases": [],
+  "domain": "q8.it",
+  "logo": "assets/logos/q8.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Retitalia",
+  "slug": "retitalia",
+  "aliases": [],
+  "domain": "retitalia.eu",
+  "logo": "assets/logos/retitalia.png",
+  "color": "#E30512",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Risparmio Casa",
+  "slug": "risparmio-casa",
+  "aliases": [],
+  "domain": "risparmiocasa.com",
+  "logo": "assets/logos/risparmio-casa.png",
+  "color": "#074198",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Roadhouse",
+  "slug": "roadhouse",
+  "aliases": [],
+  "domain": "roadhouse.it",
+  "logo": "assets/logos/roadhouse.png",
+  "color": "#AE152B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Robinson Pet Shop",
+  "slug": "robinson-pet-shop",
+  "aliases": [],
+  "domain": "robinsonpetshop.it",
+  "logo": "assets/logos/robinson-pet-shop.png",
+  "color": "#00AE00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Rossetto",
+  "slug": "rossetto",
+  "aliases": [],
+  "domain": "grupporossetto.it",
+  "logo": null,
+  "color": "#C2185B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Rossopomodoro",
+  "slug": "rossopomodoro",
+  "aliases": [],
+  "domain": "rossopomodoro.it",
+  "logo": "assets/logos/rossopomodoro.png",
+  "color": "#E2241D",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Salomon",
+  "slug": "salomon",
+  "aliases": [],
+  "domain": "salomon.com",
+  "logo": "assets/logos/salomon.png",
+  "color": "#C62828",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Sapore di Mare",
+  "slug": "sapore-di-mare",
+  "aliases": [],
+  "domain": "saporedimare.it",
+  "logo": "assets/logos/sapore-di-mare.png",
+  "color": "#016ABC",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Scarpe&Scarpe",
+  "slug": "scarpe-scarpe",
+  "aliases": [
+   "scarpe e scarpe"
+  ],
+  "domain": "scarpescarpe.com",
+  "logo": null,
+  "color": "#E30613",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Scavolini",
+  "slug": "scavolini",
+  "aliases": [],
+  "domain": "scavolini.com",
+  "logo": "assets/logos/scavolini.png",
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Self",
+  "slug": "self",
+  "aliases": [],
+  "domain": "selfitalia.it",
+  "logo": null,
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Sephora",
+  "slug": "sephora",
+  "aliases": [],
+  "domain": "sephora.it",
+  "logo": "assets/logos/sephora.png",
+  "color": "#3949AB",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Shein",
+  "slug": "shein",
+  "aliases": [],
+  "domain": "shein.com",
+  "logo": "assets/logos/shein.png",
+  "color": "#6A3FA0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Skechers",
+  "slug": "skechers",
+  "aliases": [],
+  "domain": "skechers.it",
+  "logo": "assets/logos/skechers.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Smoll",
+  "slug": "smoll",
+  "aliases": [],
+  "domain": "smoll.it",
+  "logo": null,
+  "color": "#C62828",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Sole 365",
+  "slug": "sole-365",
+  "aliases": [],
+  "domain": "sole365.it",
+  "logo": "assets/logos/sole-365.png",
+  "color": "#FF8700",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Spontini",
+  "slug": "spontini",
+  "aliases": [],
+  "domain": "pizzeriaspontini.it",
+  "logo": null,
+  "color": "#00695C",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Sportler",
+  "slug": "sportler",
+  "aliases": [],
+  "domain": "sportler.com",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Starbucks",
+  "slug": "starbucks",
+  "aliases": [],
+  "domain": "starbucks.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Stradivarius",
+  "slug": "stradivarius",
+  "aliases": [],
+  "domain": "stradivarius.com",
+  "logo": "assets/logos/stradivarius.png",
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Supermercati Tosano",
+  "slug": "supermercati-tosano",
+  "aliases": [],
+  "domain": "tosano.it",
+  "logo": null,
+  "color": "#F9A825",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Tamoil",
+  "slug": "tamoil",
+  "aliases": [],
+  "domain": "tamoil.it",
+  "logo": "assets/logos/tamoil.png",
+  "color": "#0097A7",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Tecnomat",
+  "slug": "tecnomat",
+  "aliases": [],
+  "domain": "tecnomat.it",
+  "logo": "assets/logos/tecnomat.png",
+  "color": "#455A64",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Tezenis",
+  "slug": "tezenis",
+  "aliases": [],
+  "domain": "tezenis.com",
+  "logo": "assets/logos/tezenis.png",
+  "color": "#2E7D32",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "The Space Cinema",
+  "slug": "the-space-cinema",
+  "aliases": [],
+  "domain": "thespacecinema.it",
+  "logo": null,
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Thun",
+  "slug": "thun",
+  "aliases": [],
+  "domain": "thun.com",
+  "logo": "assets/logos/thun.png",
+  "color": "#0097A7",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Tigotà",
+  "slug": "tigota",
+  "aliases": [],
+  "domain": "tigota.it",
+  "logo": "assets/logos/tigota.png",
+  "color": "#009CAD",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Tigros",
+  "slug": "tigros",
+  "aliases": [],
+  "domain": "tigros.it",
+  "logo": null,
+  "color": "#C2185B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Timberland",
+  "slug": "timberland",
+  "aliases": [],
+  "domain": "timberland.it",
+  "logo": "assets/logos/timberland.png",
+  "color": "#CF780F",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Todis",
+  "slug": "todis",
+  "aliases": [],
+  "domain": "todis.it",
+  "logo": "assets/logos/todis.png",
+  "color": "#E95B0D",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Toys Center",
+  "slug": "toys-center",
+  "aliases": [],
+  "domain": "toyscenter.it",
+  "logo": "assets/logos/toys-center.png",
+  "color": "#C25113",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Trony",
+  "slug": "trony",
+  "aliases": [],
+  "domain": "trony.it",
+  "logo": null,
+  "color": "#AD1457",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Tuodì",
+  "slug": "tuodi",
+  "aliases": [],
+  "domain": "tuodi.it",
+  "logo": null,
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Ubik",
+  "slug": "ubik",
+  "aliases": [],
+  "domain": "ubiklibri.it",
+  "logo": "assets/logos/ubik.png",
+  "color": "#951123",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "UCI Cinemas",
+  "slug": "uci-cinemas",
+  "aliases": [],
+  "domain": "ucicinemas.it",
+  "logo": "assets/logos/uci-cinemas.png",
+  "color": "#FEEC00",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Unes",
+  "slug": "unes",
+  "aliases": [],
+  "domain": "unes.it",
+  "logo": null,
+  "color": "#C62828",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Unieuro",
+  "slug": "unieuro",
+  "aliases": [],
+  "domain": "unieuro.it",
+  "logo": null,
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Upim",
+  "slug": "upim",
+  "aliases": [],
+  "domain": "upim.com",
+  "logo": "assets/logos/upim.png",
+  "color": "#E42330",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Virgin Active",
+  "slug": "virgin-active",
+  "aliases": [],
+  "domain": "virginactive.it",
+  "logo": "assets/logos/virgin-active.png",
+  "color": "#E10A0A",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Vodafone",
+  "slug": "vodafone",
+  "aliases": [],
+  "domain": "vodafone.it",
+  "logo": null,
+  "color": "#E8A400",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Westwing",
+  "slug": "westwing",
+  "aliases": [],
+  "domain": "westwing.it",
+  "logo": "assets/logos/westwing.png",
+  "color": "#83BAAC",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Wiener Haus",
+  "slug": "wiener-haus",
+  "aliases": [],
+  "domain": "wienerhaus.it",
+  "logo": "assets/logos/wiener-haus.png",
+  "color": "#29503B",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "WINDTRE",
+  "slug": "windtre",
+  "aliases": [],
+  "domain": "windtre.it",
+  "logo": "assets/logos/windtre.png",
+  "color": "#0097A7",
+  "onColor": "#0E1421",
+  "chip": true
+ },
+ {
+  "name": "Wycon",
+  "slug": "wycon",
+  "aliases": [],
+  "domain": "wyconcosmetics.com",
+  "logo": "assets/logos/wycon.png",
+  "color": "#163529",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Yamamay",
+  "slug": "yamamay",
+  "aliases": [],
+  "domain": "yamamay.com",
+  "logo": "assets/logos/yamamay.png",
+  "color": "#0277BD",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Yves Rocher",
+  "slug": "yves-rocher",
+  "aliases": [],
+  "domain": "yves-rocher.it",
+  "logo": "assets/logos/yves-rocher.png",
+  "color": "#D32F2F",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Zara",
+  "slug": "zara",
+  "aliases": [],
+  "domain": "zara.com",
+  "logo": "assets/logos/zara.png",
+  "color": "#231F20",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Zara Home",
+  "slug": "zara-home",
+  "aliases": [],
+  "domain": "zarahome.com",
+  "logo": "assets/logos/zara-home.png",
+  "color": "#1565C0",
+  "onColor": "#FFFFFF",
+  "chip": true
+ },
+ {
+  "name": "Zuiki",
+  "slug": "zuiki",
+  "aliases": [],
+  "domain": "zuiki.it",
+  "logo": null,
+  "color": "#5E35B1",
+  "onColor": "#FFFFFF",
+  "chip": true
+ }
+]
