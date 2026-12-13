@@ -8,15 +8,18 @@
 // updatedAt, come nell'app: l'ultima modifica ha ragione. Le cancellazioni
 // sono lapidi (deleted: true), non sparizioni, altrimenti la carta tornerebbe
 // giu' al primo allineamento dell'altro telefono.
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+//
+// Le librerie stanno in vendor/, non su un CDN: la pagina deve aprirsi e
+// funzionare anche senza rete, con le carte gia' viste.
+import { initializeApp } from './vendor/firebase-app.js';
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
   getRedirectResult, onAuthStateChanged, signOut
-} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+} from './vendor/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentSingleTabManager,
   doc, getDoc, setDoc, collection, onSnapshot
-} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+} from './vendor/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
 
 const app = initializeApp(firebaseConfig);
@@ -25,7 +28,33 @@ const db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentSingleTabManager({}) })
 });
 
+const VERSIONE = 'Tessero web 1.0';
+
 const $ = (id) => document.getElementById(id);
+
+// Stessi testi dell'app: lib/core/l10n/strings.dart.
+const T = {
+  searchHint: 'Cerca negozio, etichetta o numero',
+  cardsCount: 'carte', oneCard: 'carta',
+  emptyTitle: 'Il portafoglio è pronto.',
+  emptyBody: 'Aggiungi la prima tessera: inquadri il codice a barre e il resto lo faccio io.',
+  noResultsTitle: 'Nessuna carta trovata',
+  noResultsBody: 'Prova con un altro nome, etichetta o numero.',
+  layoutTitle: 'Come vedere le carte',
+  layoutList: 'Elenco', layoutTwo: 'Due per riga', layoutThree: 'Tre per riga',
+  sortTitle: 'Ordina le carte',
+  sortRecent: 'Usate di recente', sortName: 'Nome del negozio', sortAdded: 'Aggiunte di recente',
+  themeLabel: 'Tema',
+  themeSystem: 'Come il telefono', themeLight: 'Chiaro', themeDark: 'Scuro',
+  accentLabel: "Colore dell'app", accentAuto: 'Blu Tessero', accentCustom: 'Personalizzato',
+  shareInviteBody: 'Chi accetta vede le stesse carte dal suo telefono, con il suo account. Se aggiunge o toglie una carta, la vedi anche tu.',
+  newCard: 'Nuova carta', editCard: 'Modifica carta',
+  errName: 'Scrivi il nome del negozio.',
+  errCodeEmpty: 'Inserisci il numero della carta.',
+  deleted: 'Carta eliminata'
+};
+
+// Stesso elenco di lib/domain/barcode/card_format.dart.
 const FORMATS = [
   ['CODE_128', 'Code 128'], ['EAN_13', 'EAN-13 · 13 cifre'], ['EAN_8', 'EAN-8 · 8 cifre'],
   ['QR_CODE', 'QR code'], ['CODE_39', 'Code 39'], ['ITF', 'ITF · cifre pari'],
@@ -35,8 +64,20 @@ const JSBARCODE = {
   CODE_128: 'CODE128', EAN_13: 'EAN13', EAN_8: 'EAN8', CODE_39: 'CODE39',
   ITF: 'ITF', UPC_A: 'UPC', UPC_E: 'UPCE', CODABAR: 'codabar'
 };
-const TAVOLOZZA = ['#3B7BFF', '#35CE8D', '#F2574B', '#FFB020', '#A463F2',
-                   '#0097A7', '#EE7D00', '#E5405E', '#5B6B7F', '#1F8A4C'];
+
+// Le due tavolozze dell'app: quella delle carte (editor) e quella dell'app
+// (impostazioni). Sono diverse nell'app, quindi sono diverse anche qui.
+const COLORI_CARTA = ['#1565C0', '#C62828', '#2E7D32', '#EF6C00',
+                      '#6A3FA0', '#00838F', '#AD1457', '#37474F'];
+const COLORI_APP = ['#3B7BFF', '#35CE8D', '#EF6C00',
+                    '#C62828', '#6A3FA0', '#00838F'];
+
+const ICO = {
+  list: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3" y="5" width="18" height="3" rx="1.5"/><rect x="3" y="10.5" width="18" height="3" rx="1.5"/><rect x="3" y="16" width="18" height="3" rx="1.5"/></svg>',
+  two: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+  three: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1.4"/><rect x="9.5" y="3" width="5" height="5" rx="1.4"/><rect x="16" y="3" width="5" height="5" rx="1.4"/><rect x="3" y="9.5" width="5" height="5" rx="1.4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.4"/><rect x="16" y="9.5" width="5" height="5" rx="1.4"/><rect x="3" y="16" width="5" height="5" rx="1.4"/><rect x="9.5" y="16" width="5" height="5" rx="1.4"/><rect x="16" y="16" width="5" height="5" rx="1.4"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 3l4 4H8v9H6V7H3l4-4zm10 18l-4-4h3V8h2v9h3l-4 4z"/></svg>'
+};
 
 // ---------- preferenze di questo dispositivo ----------
 //
@@ -87,13 +128,13 @@ applicaTema();
 let utente = null;
 let walletId = null;
 let carte = [];
-let negozi = [];
 let perNome = new Map();
 let stopAscolto = null;
 let filtroTag = null;
 let apertaId = null;
 let coloreScelto = null;
 let wakeLock = null;
+let ultimoAllineamento = null;
 
 // ---------- utilita' ----------
 
@@ -117,7 +158,7 @@ function uuid() {
 
 // customColor e' un intero ARGB come lo scrive Flutter.
 const intToHex = (n) => (n === null || n === undefined) ? null
-  : '#' + (n & 0xFFFFFF).toString(16).padStart(6, '0');
+  : '#' + (n & 0xFFFFFF).toString(16).padStart(6, '0').toUpperCase();
 const hexToInt = (h) => h ? (0xFF000000 | parseInt(h.slice(1), 16)) >>> 0 : null;
 
 // Testo scuro su fondo chiaro e viceversa.
@@ -126,6 +167,9 @@ function suDiChe(hex) {
   const l = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return l > 0.62 ? '#0E1421' : '#FFFFFF';
 }
+
+const esc = (s) => (s || '').replace(/[&<>"]/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function negozioDi(nome) {
   return perNome.get(normalizza(nome)) || null;
@@ -153,6 +197,33 @@ function mostra(schermata) {
   });
 }
 
+// ---------- foglio di scelta ----------
+//
+// L'equivalente del bottom sheet dell'app: un titolo e un elenco di voci,
+// quella in uso gia' segnata. Si sceglie e si chiude, senza "conferma".
+function foglio(titolo, voci, attuale, scelto) {
+  $('sheet-title').textContent = titolo;
+  const body = $('sheet-body');
+  body.innerHTML = '';
+  voci.forEach((v) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sheet-row' + (v.v === attuale ? ' on' : '');
+    b.innerHTML = `<span class="sheet-ico">${v.icon || ''}</span>
+      <span class="sheet-label">${esc(v.label)}</span>
+      <span class="sheet-tick">${v.v === attuale ? '&#10003;' : ''}</span>`;
+    b.onclick = () => { chiudiFoglio(); scelto(v.v); };
+    body.appendChild(b);
+  });
+  $('sheet').classList.remove('hidden');
+}
+
+function chiudiFoglio() { $('sheet').classList.add('hidden'); }
+
+$('sheet').addEventListener('click', (e) => {
+  if (e.target.id === 'sheet') chiudiFoglio();
+});
+
 // ---------- accesso ----------
 
 $('btn-login').addEventListener('click', async () => {
@@ -167,6 +238,8 @@ $('btn-login').addEventListener('click', async () => {
          'auth/cancelled-popup-request', 'auth/operation-not-supported-in-this-environment']
         .includes(e.code)) {
       await signInWithRedirect(auth, provider);
+    } else if (e.code === 'auth/network-request-failed') {
+      $('login-note').textContent = 'Per il primo accesso serve la rete. Poi le carte si vedono anche offline.';
     } else {
       $('login-note').textContent = 'Accesso non riuscito: ' + (e.code || e.message);
     }
@@ -219,18 +292,31 @@ async function apriPortafoglio() {
         if (typeof v.name !== 'string' || typeof v.code !== 'string') return;
         carte.push({ id: d.id, ...v });
       });
+      if (!snap.metadata.fromCache) ultimoAllineamento = Date.now();
       ordina();
       disegnaTag();
       disegnaGriglia();
-      $('sync-state').textContent =
-        carte.length + (carte.length === 1 ? ' carta allineata' : ' carte allineate');
-      if (apertaId) {
-        const viva = carte.find((c) => c.id === apertaId);
-        if (viva && !$('card').classList.contains('hidden')) apriCarta(apertaId);
+      aggiornaStatoSync();
+      if (apertaId && !$('card').classList.contains('hidden')) {
+        if (carte.find((c) => c.id === apertaId)) apriCarta(apertaId);
       }
     },
     (e) => avviso('Non riesco a leggere le carte: ' + (e.code || e.message))
   );
+}
+
+// Stesso testo di S.syncState.
+function testoSync() {
+  if (!ultimoAllineamento) return 'Nessun allineamento ancora.';
+  const ore = Math.floor((Date.now() - ultimoAllineamento) / 3600000);
+  const quando = ore < 1 ? 'poco fa' : (ore < 24 ? ore + ' ore fa' : Math.floor(ore / 24) + ' giorni fa');
+  return carte.length + ' carte allineate, l\'ultima volta ' + quando + '.';
+}
+
+function aggiornaStatoSync() {
+  const s = testoSync();
+  $('sync-state').textContent = s;
+  if ($('row-sync-sub')) $('row-sync-sub').textContent = s;
 }
 
 async function salvaCarta(card) {
@@ -272,7 +358,6 @@ function disegnaTag() {
   });
 }
 
-// L'ordine scelto nelle impostazioni.
 function ordina() {
   carte.sort((a, b) => {
     if (pref.sort === 'added') {
@@ -287,6 +372,13 @@ function ordina() {
   });
 }
 
+// "3 carte", oppure "2 di 7 carte" mentre si cerca o si filtra: come l'app.
+function etichettaConteggio(viste) {
+  const parola = carte.length === 1 ? T.oneCard : T.cardsCount;
+  const sta = $('search').value.trim() !== '' || filtroTag !== null;
+  return sta ? `${viste} di ${carte.length} ${parola}` : `${carte.length} ${parola}`;
+}
+
 function disegnaGriglia() {
   const q = normalizza($('search').value);
   const viste = carte.filter((c) => {
@@ -297,10 +389,27 @@ function disegnaGriglia() {
            (c.code || '').toLowerCase().includes(q.replace(/ /g, ''));
   });
 
+  $('count').textContent = etichettaConteggio(viste.length);
+  $('btn-layout').innerHTML = ICO[pref.layout] || ICO.two;
+  const sb = $('btn-sort');
+  sb.innerHTML = ICO.sort + '<span>' + esc(etichettaOrdine()) + '</span>';
+  sb.classList.toggle('hidden', carte.length <= 1);
+
   const g = $('grid');
   g.className = 'grid l-' + pref.layout;
   g.innerHTML = '';
-  $('empty').classList.toggle('hidden', viste.length > 0);
+
+  const vuoto = $('empty');
+  if (!viste.length) {
+    const cerca = $('search').value.trim() !== '' || filtroTag !== null;
+    vuoto.innerHTML = cerca
+      ? `<strong>${T.noResultsTitle}</strong><br>${T.noResultsBody}`
+      : `<strong>${T.emptyTitle}</strong><br>${T.emptyBody}`;
+    vuoto.classList.remove('hidden');
+  } else {
+    vuoto.classList.add('hidden');
+  }
+
   viste.forEach((c) => {
     const sfondo = coloreDi(c);
     const testo = suDiChe(sfondo);
@@ -310,7 +419,7 @@ function disegnaGriglia() {
     t.style.background = sfondo;
     t.style.color = testo;
     const logo = (n && n.logo)
-      ? `<img class="logo" alt="" src="logos/${n.logo.split('/').pop()}">` : '';
+      ? `<img class="logo" alt="" src="logos/${esc(n.logo.split('/').pop())}">` : '';
     const pill = (c.tag || '').trim()
       ? `<span class="pill">${esc(c.tag)}</span>` : '';
     t.innerHTML = `${logo}<div class="tname">${esc(c.name)}</div>
@@ -320,10 +429,27 @@ function disegnaGriglia() {
   });
 }
 
-const esc = (s) => (s || '').replace(/[&<>"]/g, (c) =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function etichettaOrdine() {
+  return { recent: T.sortRecent, name: T.sortName, added: T.sortAdded }[pref.sort] || T.sortName;
+}
 
 $('search').addEventListener('input', disegnaGriglia);
+
+$('btn-layout').onclick = () => foglio(T.layoutTitle, [
+  { v: 'list', label: T.layoutList, icon: ICO.list },
+  { v: 'two', label: T.layoutTwo, icon: ICO.two },
+  { v: 'three', label: T.layoutThree, icon: ICO.three }
+], pref.layout, (v) => {
+  pref.layout = v; scriviLocale(CHIAVE_PREF, pref); disegnaGriglia();
+});
+
+$('btn-sort').onclick = () => foglio(T.sortTitle, [
+  { v: 'recent', label: T.sortRecent },
+  { v: 'name', label: T.sortName },
+  { v: 'added', label: T.sortAdded }
+], pref.sort, (v) => {
+  pref.sort = v; scriviLocale(CHIAVE_PREF, pref); ordina(); disegnaGriglia();
+});
 
 // ---------- cassa ----------
 
@@ -387,7 +513,7 @@ function lasciaSpegnere() {
 // ---------- editor ----------
 
 function apriEditor(card) {
-  $('editor-title').textContent = card ? 'Modifica carta' : 'Nuova carta';
+  $('editor-title').textContent = card ? T.editCard : T.newCard;
   $('f-name').value = card ? card.name : '';
   $('f-code').value = card ? card.code : '';
   $('f-tag').value = card ? (card.tag || '') : '';
@@ -412,7 +538,7 @@ function apriEditor(card) {
       await eliminaCarta(card.id);
       apertaId = null;
       mostra('wallet');
-      avviso('Carta eliminata.');
+      avviso(T.deleted);
     } catch (e) { avviso('Non riesco a eliminarla: ' + (e.code || e.message)); }
   };
 
@@ -437,7 +563,7 @@ function disegnaColori() {
   auto.title = 'Colore del negozio';
   auto.onclick = () => { coloreScelto = null; disegnaColori(); };
   box.appendChild(auto);
-  TAVOLOZZA.forEach((hex) => {
+  COLORI_CARTA.forEach((hex) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.style.background = hex;
@@ -451,11 +577,10 @@ async function salvaDalModulo(card) {
   const nome = $('f-name').value.trim();
   const codice = $('f-code').value.trim();
   const err = $('form-error');
-  if (!nome || !codice) {
-    err.textContent = 'Servono almeno il negozio e il numero della tessera.';
-    err.classList.remove('hidden');
-    return;
-  }
+  const fermati = (t) => { err.textContent = t; err.classList.remove('hidden'); };
+  if (!nome) return fermati(T.errName);
+  if (!codice) return fermati(T.errCodeEmpty);
+
   const nuova = {
     id: card ? card.id : uuid(),
     name: nome,
@@ -472,8 +597,7 @@ async function salvaDalModulo(card) {
     mostra('wallet');
     avviso(card ? 'Carta aggiornata.' : 'Carta aggiunta.');
   } catch (e) {
-    err.textContent = 'Non riesco a salvare: ' + (e.code || e.message);
-    err.classList.remove('hidden');
+    fermati('Non riesco a salvare: ' + (e.code || e.message));
   }
 }
 
@@ -486,8 +610,9 @@ $('btn-edit').onclick = () => {
 // ---------- fotocamera ----------
 //
 // La lettura avviene tutta nel telefono, con ZXing: nessuna immagine esce dal
-// dispositivo. La libreria si scarica solo quando si apre la fotocamera, cosi'
-// chi non la usa non se la porta dietro all'avvio.
+// dispositivo. La libreria sta in vendor/ e si carica solo quando si apre la
+// fotocamera, cosi' chi non la usa non se la porta dietro all'avvio - ma, una
+// volta in cache, funziona anche senza rete.
 let zxing = null;       // il modulo, caricato una volta sola
 let lettore = null;     // i comandi del lettore in corso
 let traccia = null;     // la traccia video, per la torcia
@@ -501,9 +626,9 @@ async function apriFotocamera() {
   $('scan-torch').hidden = true;
 
   try {
-    if (!zxing) zxing = await import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm');
+    if (!zxing) zxing = await import('./vendor/zxing.js');
   } catch (e) {
-    msg.textContent = 'Non riesco a caricare il lettore: serve la rete la prima volta.';
+    msg.textContent = 'Non riesco a caricare il lettore. Scrivi il numero a mano.';
     return;
   }
 
@@ -522,19 +647,19 @@ async function apriFotocamera() {
         if (FORMATI_NOSTRI.has(nome)) $('f-format').value = nome;
         if (navigator.vibrate) navigator.vibrate(40);
         mostra('editor');
-        avviso('Codice letto: ' + testo);
+        avviso('Codice letto. Controlla il negozio e salva.');
       }
     );
-    msg.textContent = 'Avvicina il codice a barre della tessera.';
+    msg.textContent = 'Tieni il codice dentro il riquadro: lo leggo da solo.';
     preparaTorcia();
   } catch (e) {
     const c = e && (e.name || e.code);
     if (c === 'NotAllowedError' || c === 'SecurityError') {
-      msg.textContent = 'Serve il permesso della fotocamera. Attivalo nelle impostazioni del browser per questo sito.';
+      msg.textContent = 'Per leggere i codici serve il permesso della fotocamera. Puoi darlo dalle impostazioni del telefono, oppure scrivere il numero a mano.';
     } else if (c === 'NotFoundError' || c === 'OverconstrainedError') {
-      msg.textContent = 'Non trovo nessuna fotocamera su questo dispositivo.';
+      msg.textContent = 'Nessuna fotocamera disponibile su questo dispositivo. Scrivi il numero a mano.';
     } else {
-      msg.textContent = 'Fotocamera non disponibile: ' + (c || 'errore sconosciuto');
+      msg.textContent = 'Non riesco ad accendere la fotocamera. Chiudi le altre app che la usano e riprova.';
     }
   }
 }
@@ -595,74 +720,71 @@ document.querySelectorAll('[data-close]').forEach((b) => {
   b.onclick = () => {
     lasciaSpegnere();
     chiudiFotocamera();
-    mostra(b.dataset.close === 'settings' ? 'profile' : 'wallet');
+    mostra('wallet');
   };
 });
 
 // ---------- impostazioni ----------
 
-// Tre file di pulsanti che si comportano allo stesso modo: si accende quello
-// scelto e si salva subito, senza tasto "conferma".
-function gruppo(id, chiave, dopo) {
-  const box = $(id);
-  const aggiorna = () => {
-    box.querySelectorAll('button').forEach((b) => {
-      b.classList.toggle('on', b.dataset.v === pref[chiave]);
-    });
-  };
-  box.querySelectorAll('button').forEach((b) => {
-    b.onclick = () => {
-      pref[chiave] = b.dataset.v;
-      scriviLocale(CHIAVE_PREF, pref);
-      aggiorna();
-      if (dopo) dopo();
-    };
-  });
-  aggiorna();
+function disegnaImpostazioni() {
+  $('row-theme-sub').textContent =
+    { system: T.themeSystem, light: T.themeLight, dark: T.themeDark }[pref.theme];
+  $('row-accent-sub').textContent = pref.accent ? T.accentCustom : T.accentAuto;
+  $('row-share-sub').textContent = T.shareInviteBody;
+  $('row-version').textContent = VERSIONE;
+  aggiornaStatoSync();
 }
 
-function disegnaImpostazioni() {
-  gruppo('set-theme', 'theme', applicaTema);
-  gruppo('set-layout', 'layout', disegnaGriglia);
-  gruppo('set-sort', 'sort', () => { ordina(); disegnaGriglia(); });
+$('row-theme').onclick = () => foglio(T.themeLabel, [
+  { v: 'system', label: T.themeSystem },
+  { v: 'light', label: T.themeLight },
+  { v: 'dark', label: T.themeDark }
+], pref.theme, (v) => {
+  pref.theme = v; scriviLocale(CHIAVE_PREF, pref); applicaTema(); disegnaImpostazioni();
+});
 
-  const box = $('set-accent');
-  box.innerHTML = '';
+$('row-accent').onclick = () => {
+  $('sheet-title').textContent = T.accentLabel;
+  const body = $('sheet-body');
+  body.innerHTML = '';
+  const box = document.createElement('div');
+  box.className = 'colors';
   const auto = document.createElement('button');
   auto.type = 'button';
   auto.className = 'auto' + (pref.accent ? '' : ' on');
   auto.textContent = 'auto';
-  auto.title = 'Colore di Tessero';
-  auto.onclick = () => {
-    pref.accent = null;
-    scriviLocale(CHIAVE_PREF, pref);
-    applicaTema();
-    disegnaImpostazioni();
-  };
+  auto.title = T.accentAuto;
+  auto.onclick = () => scegliAccento(null);
   box.appendChild(auto);
-  TAVOLOZZA.forEach((hex) => {
+  COLORI_APP.forEach((hex) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.style.background = hex;
     b.className = pref.accent === hex ? 'on' : '';
-    b.onclick = () => {
-      pref.accent = hex;
-      scriviLocale(CHIAVE_PREF, pref);
-      applicaTema();
-      disegnaImpostazioni();
-    };
+    b.onclick = () => scegliAccento(hex);
     box.appendChild(b);
   });
+  body.appendChild(box);
+  $('sheet').classList.remove('hidden');
+};
+
+function scegliAccento(hex) {
+  pref.accent = hex;
+  scriviLocale(CHIAVE_PREF, pref);
+  applicaTema();
+  chiudiFoglio();
+  disegnaImpostazioni();
 }
 
 $('btn-settings').onclick = () => { disegnaImpostazioni(); mostra('settings'); };
 
 // ---------- avvio ----------
 
+$('search').placeholder = T.searchHint;
+
 fetch('data/retailers.json')
   .then((r) => r.json())
   .then((d) => {
-    negozi = d;
     const dl = $('retailers');
     d.forEach((n) => {
       perNome.set(normalizza(n.name), n);

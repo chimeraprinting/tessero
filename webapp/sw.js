@@ -1,52 +1,89 @@
-// Service worker: tiene in memoria il guscio dell'app e il catalogo dei
-// negozi, cosi' Tessero si apre anche senza rete. Le carte arrivano da
-// Firestore, che ha la sua cache offline.
-const CACHE = 'tessero-v1';
-const SHELL = [
+// Tessero web, parte offline.
+//
+// Due regole, nessuna magia:
+//  - il guscio (pagina, stile, codice, librerie, catalogo negozi) viene messo
+//    da parte all'installazione: senza rete la pagina si apre comunque;
+//  - tutto il resto dello stesso sito (i loghi, soprattutto) finisce in cache
+//    la prima volta che lo si vede, e dopo si legge da la'.
+// Le chiamate a Google (accesso e database) non si toccano: ci pensa Firestore,
+// che tiene la sua copia locale delle carte e riallinea quando torna la rete.
+const CACHE = 'tessero-web-3';
+
+const GUSCIO = [
   './',
-  './index.html',
-  './style.css',
-  './app.js',
-  './firebase-config.js',
-  './data/retailers.json',
-  './icon-192.png',
-  './icon-512.png',
-  './manifest.webmanifest'
+  'index.html',
+  'style.css',
+  'app.js',
+  'firebase-config.js',
+  'manifest.webmanifest',
+  'icon-192.png',
+  'icon-512.png',
+  'data/retailers.json',
+  'vendor/firebase-app.js',
+  'vendor/firebase-auth.js',
+  'vendor/firebase-firestore.js',
+  'vendor/jsbarcode.js',
+  'vendor/qrcode.js',
+  'vendor/zxing.js',
+  'vendor/zxing-library.js',
+  'vendor/ts-custom-error.js'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    // Uno per uno: se un file manca, gli altri entrano comunque in cache.
+    await Promise.all(GUSCIO.map((u) => c.add(new Request(u, { cache: 'reload' }))
+      .catch((err) => console.warn('sw: salto', u, err))));
+    self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const nomi = await caches.keys();
+    await Promise.all(nomi.filter((n) => n !== CACHE).map((n) => caches.delete(n)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  // Solo roba nostra: le chiamate a Firebase devono passare dalla rete.
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  // Google, Firestore e compagnia: nessuna intromissione.
   if (url.origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => {
-      if (hit) {
-        // Aggiorna in sottofondo, ma risponde subito con la copia salvata.
-        fetch(e.request).then((res) => {
-          if (res && res.ok) caches.open(CACHE).then((c) => c.put(e.request, res.clone()));
-        }).catch(() => {});
-        return hit;
+
+  // Navigazione: se la rete non c'e', si apre la pagina messa da parte.
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      try {
+        return await fetch(req);
+      } catch (err) {
+        const c = await caches.open(CACHE);
+        return (await c.match('index.html')) || (await c.match('./')) || Response.error();
       }
-      return fetch(e.request).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
-        }
-        return res;
-      });
-    })
-  );
+    })());
+    return;
+  }
+
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE);
+    const salvata = await c.match(req, { ignoreSearch: true });
+    if (salvata) {
+      // Si risponde subito con la copia e si ricontrolla in sottofondo.
+      fetch(req).then((r) => {
+        if (r && r.ok) c.put(req, r.clone());
+      }).catch(() => {});
+      return salvata;
+    }
+    try {
+      const r = await fetch(req);
+      if (r && r.ok) c.put(req, r.clone());
+      return r;
+    } catch (err) {
+      return Response.error();
+    }
+  })());
 });

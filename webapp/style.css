@@ -1,4 +1,5 @@
-/* Tessero web. Gli stessi colori dell'app Android (lib/core/theme/tokens.dart). */
+/* Tessero web. Stessi colori e stesse misure dell'app Android
+   (lib/core/theme/tokens.dart). */
 :root {
   --canvas: #0C1220;
   --surface: #151E30;
@@ -28,8 +29,7 @@
     --danger: #B3261E;
   }
 }
-
-/* Tema scelto a mano nelle impostazioni: vince su quello del telefono. */
+/* Tema scelto a mano: vince su quello del telefono. */
 :root[data-theme="light"] {
   --canvas: #F1F4FA;
   --surface: #FFFFFF;
@@ -66,21 +66,35 @@ body {
 
 /* Barra in alto */
 .topbar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; min-height: 56px;
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 16px; min-height: 56px;
 }
+#card .topbar, #editor .topbar, #settings .topbar,
+#profile .topbar, #scanner .topbar { border-bottom: 1px solid var(--line); gap: 10px; }
 .topbar-title { flex: 1; font-weight: 600; text-align: center; font-size: 17px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.brand { flex: 1; display: flex; align-items: center; gap: 8px;
+  font-size: 21px; font-weight: 700; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+  display: inline-block; position: relative;
+}
+.brand-mark::after {
+  content: ""; position: absolute; inset: 8px 6px; border: 2px solid #fff;
+  border-radius: 3px;
+}
+
 .icon-btn, .text-btn {
   border: 0; background: transparent; color: var(--text);
-  font-size: 20px; min-width: 44px; min-height: 44px; cursor: pointer;
-  border-radius: 12px;
+  font-size: 22px; min-width: 44px; min-height: 44px; cursor: pointer;
+  border-radius: 12px; line-height: 1;
 }
 .text-btn { font-size: 16px; font-weight: 600; color: var(--accent); }
 .icon-btn:active, .text-btn:active { background: var(--accent-soft); }
+.small-btn { min-height: 34px; min-width: 34px; font-size: 14px; padding: 0 8px; }
 
-.search-wrap { flex: 1; }
+.search-wrap { padding: 4px 16px 12px; }
 #search {
   width: 100%; padding: 11px 14px; font-size: 16px;
   border-radius: 14px; border: 1px solid var(--line);
@@ -89,15 +103,15 @@ body {
 #search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 
 .avatar {
-  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+  width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%;
   border: 0; background: var(--accent); color: #fff;
-  font-weight: 700; font-size: 15px; cursor: pointer;
+  font-weight: 700; font-size: 14px; cursor: pointer;
   display: grid; place-items: center; background-size: cover; background-position: center;
 }
 .avatar.big { width: 76px; height: 76px; font-size: 26px; margin: 0 auto; }
 
 /* Etichette */
-.tags { display: flex; gap: 8px; padding: 10px 14px 2px; overflow-x: auto; }
+.tags { display: flex; gap: 8px; padding: 0 16px 4px; overflow-x: auto; }
 .tags:empty { display: none; }
 .tags button {
   border: 1px solid var(--line); background: var(--surface); color: var(--text2);
@@ -105,13 +119,20 @@ body {
 }
 .tags button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
+/* Riga conteggio, disposizione e ordine */
+.toolbar { display: flex; align-items: center; gap: 4px; padding: 6px 10px 2px 20px; }
+.toolbar #count { flex: 1; }
+
 /* Griglia carte */
 .grid {
   flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-  padding: 14px 14px calc(96px + var(--safe-bottom));
+  padding: 10px 14px calc(28px + var(--safe-bottom));
+  align-content: start;
 }
-@media (min-width: 620px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.grid.l-three { grid-template-columns: repeat(3, 1fr); }
+.grid.l-two { grid-template-columns: repeat(2, 1fr); }
+.grid.l-list { grid-template-columns: 1fr; }
 
 .tile {
   border: 0; text-align: left; cursor: pointer;
@@ -129,20 +150,29 @@ body {
   background: rgba(255,255,255,.22);
 }
 
-.empty { text-align: center; color: var(--text); margin: auto; padding: 0 24px; }
+/* Con tre per riga la carta e' stretta: l'etichetta non ci sta. */
+.grid.l-three .tile { min-height: 92px; padding: 11px; }
+.grid.l-three .tile .pill { display: none; }
+.grid.l-three .tile .tname { font-size: 13px; }
+.grid.l-three .tile .logo { height: 20px; }
 
-.fab {
-  position: absolute; right: 18px; bottom: calc(22px + var(--safe-bottom));
-  width: 58px; height: 58px; border-radius: 50%; border: 0;
-  background: var(--accent); color: #fff; font-size: 30px; line-height: 1;
-  box-shadow: 0 6px 18px rgba(0,0,0,.3); cursor: pointer;
+/* In elenco la carta e' una riga bassa e larga. */
+.grid.l-list .tile {
+  min-height: 0; flex-direction: row; align-items: center; gap: 12px;
+  padding: 12px 14px;
 }
+.grid.l-list .tile .logo { height: 30px; width: 54px; flex: 0 0 54px; }
+.grid.l-list .tile .tname { flex: 1; -webkit-line-clamp: 1; font-size: 16px; }
+.grid.l-list .tile .tcode { flex: 0 0 auto; max-width: 38%; }
+.grid.l-list .tile .pill { align-self: center; }
+
+.empty { text-align: center; color: var(--text); margin: auto; padding: 0 28px; }
 
 /* Cassa */
 .checkout {
   flex: 1; overflow-y: auto;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 18px; padding: 20px 16px calc(28px + var(--safe-bottom));
+  gap: 14px; padding: 20px 16px calc(28px + var(--safe-bottom));
 }
 .barcode-box {
   background: #fff; border-radius: 20px; padding: 22px 18px;
@@ -203,27 +233,68 @@ body {
 .profile-body { padding: 24px 18px; display: flex; flex-direction: column; gap: 12px;
   text-align: center; overflow-y: auto; }
 .profile-name { font-size: 18px; font-weight: 600; margin: 0; }
-.card-box { background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 14px; text-align: left; color: var(--text2); margin-top: 10px; }
-.card-box p { margin: 0; }
-.profile-body .btn { margin-top: 10px; }
+.profile-body .btn { margin-top: 16px; }
 
-.error { color: var(--danger); margin: 0; font-size: 14px; }
-
-.toast {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(26px + var(--safe-bottom)); z-index: 50;
-  background: var(--raised); color: var(--text); border: 1px solid var(--line);
-  padding: 12px 18px; border-radius: 14px; max-width: 86vw; text-align: center;
-  box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 15px;
+/* Impostazioni */
+.settings-body {
+  flex: 1; overflow-y: auto;
+  padding: 8px 16px calc(40px + var(--safe-bottom));
+  display: flex; flex-direction: column; gap: 10px;
 }
+.settings-body .group {
+  margin: 18px 0 2px; font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px; color: var(--accent);
+}
+.settings-body .group:first-child { margin-top: 8px; }
+.settings-body > .small { margin: -2px 0 0; }
+.row {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 14px; cursor: pointer;
+  color: var(--text); font: inherit; text-decoration: none;
+}
+.row.static { cursor: default; }
+.row.off { opacity: .72; }
+.row-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.row-title { font-size: 16px; }
+.row-sub { font-size: 13px; color: var(--text2); line-height: 1.35; }
+.row-go { color: var(--text2); font-size: 22px; }
+.badge {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--text2); white-space: nowrap;
+}
+.badge.on { color: var(--pro); }
+
+/* Foglio di scelta, come i fogli dell'app */
+.sheet-back {
+  position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45);
+  display: flex; align-items: flex-end;
+}
+.sheet {
+  width: 100%; background: var(--raised);
+  border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + var(--safe-bottom));
+  max-height: 80vh; overflow-y: auto;
+}
+.sheet h3 { margin: 0 0 12px; font-size: 17px; }
+.sheet-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: transparent; border: 0; color: var(--text);
+  font: inherit; font-size: 16px; padding: 14px 6px; cursor: pointer; text-align: left;
+  border-radius: 12px;
+}
+.sheet-row:active { background: var(--accent-soft); }
+.sheet-row .sheet-ico { display: flex; color: var(--text2); min-width: 20px; }
+.sheet-row .sheet-ico:empty { display: none; }
+.sheet-row .sheet-label { flex: 1; }
+.sheet-row .sheet-tick { color: var(--accent); font-size: 18px; width: 20px; text-align: right; }
+.sheet-row.on { color: var(--accent); font-weight: 600; }
+.sheet-row.on .sheet-ico { color: var(--accent); }
+.sheet .colors { padding: 6px 4px 10px; }
 
 /* Fotocamera */
 .scan-stage { flex: 1; position: relative; background: #000; overflow: hidden; }
 #scan-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scan-guide {
-  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
-}
+.scan-guide { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .scan-guide span {
   width: min(84vw, 460px); height: min(40vh, 210px);
   border: 3px solid rgba(255,255,255,.95); border-radius: 16px;
@@ -236,46 +307,19 @@ body {
   border-radius: 14px; font-size: 15px; text-align: center; max-width: 86vw;
 }
 
-/* Come vedere le carte */
-.grid.l-three { grid-template-columns: repeat(3, 1fr); }
-.grid.l-two { grid-template-columns: repeat(2, 1fr); }
-.grid.l-list { grid-template-columns: 1fr; }
+.error { color: var(--danger); margin: 0; font-size: 14px; }
 
-/* Con tre per riga la carta e' stretta: l'etichetta non ci sta. */
-.grid.l-three .tile { min-height: 92px; padding: 11px; }
-.grid.l-three .tile .pill { display: none; }
-.grid.l-three .tile .tname { font-size: 13px; }
-.grid.l-three .tile .logo { height: 20px; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(26px + var(--safe-bottom)); z-index: 50;
+  background: var(--raised); color: var(--text); border: 1px solid var(--line);
+  padding: 12px 18px; border-radius: 14px; max-width: 86vw; text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); font-size: 15px;
+}
 
-/* In elenco la carta diventa una riga bassa e larga. */
-.grid.l-list .tile {
-  min-height: 0; flex-direction: row; align-items: center; gap: 12px;
-  padding: 12px 14px;
-}
-.grid.l-list .tile .logo { height: 30px; width: 54px; flex: 0 0 54px; }
-.grid.l-list .tile .tname { flex: 1; -webkit-line-clamp: 1; font-size: 16px; }
-.grid.l-list .tile .tcode { flex: 0 0 auto; max-width: 38%; }
-.grid.l-list .tile .pill { align-self: center; }
-
-/* Impostazioni */
-.settings-body {
-  flex: 1; overflow-y: auto;
-  padding: 16px 16px calc(40px + var(--safe-bottom));
-  display: flex; flex-direction: column; gap: 20px;
-}
-.settings-body .group {
-  margin: 4px 0 -8px; font-size: 13px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .6px; color: var(--text2);
-}
-.segmented { display: flex; gap: 8px; }
-.segmented.vertical { flex-direction: column; }
-.segmented button {
-  flex: 1; font: inherit; font-size: 15px; cursor: pointer;
-  padding: 11px 10px; min-height: 46px;
-  border: 1px solid var(--line); border-radius: 14px;
-  background: var(--surface); color: var(--text);
-}
-.segmented button.on {
-  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-  font-weight: 600;
-}
+/* Dettagli della barra degli strumenti e del modulo */
+.toolbar .text-btn { display: inline-flex; align-items: center; gap: 6px; }
+.toolbar .text-btn svg { flex: 0 0 auto; }
+.toolbar .icon-btn svg { display: block; }
+.opt { color: var(--text2); font-weight: 400; font-size: 12px; }
+.empty strong { display: block; font-size: 17px; margin-bottom: 6px; }

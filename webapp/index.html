@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tessero">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <title>Tessero</title>
@@ -28,15 +29,26 @@
 <!-- PORTAFOGLIO -->
 <section id="wallet" class="screen hidden">
   <header class="topbar">
-    <div class="search-wrap">
-      <input id="search" type="search" placeholder="Cerca una carta" autocomplete="off">
-    </div>
+    <span class="brand"><span class="brand-mark"></span>Tessero</span>
+    <button id="btn-add" class="icon-btn" title="Aggiungi carta">+</button>
+    <button id="btn-settings" class="icon-btn" title="Impostazioni">&#9881;</button>
     <button id="btn-profile" class="avatar" title="Profilo"></button>
   </header>
+
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Cerca negozio, etichetta o numero" autocomplete="off">
+  </div>
+
   <div id="tags" class="tags"></div>
+
+  <div class="toolbar">
+    <span id="count" class="muted small"></span>
+    <button id="btn-layout" class="icon-btn small-btn" title="Come vedere le carte"></button>
+    <button id="btn-sort" class="text-btn small-btn"></button>
+  </div>
+
   <main id="grid" class="grid"></main>
-  <p id="empty" class="empty hidden">Nessuna carta.<br><span class="muted small">Tocca + per aggiungerne una.</span></p>
-  <button id="btn-add" class="fab" title="Aggiungi carta">+</button>
+  <p id="empty" class="empty hidden"></p>
 </section>
 
 <!-- CASSA -->
@@ -47,6 +59,7 @@
     <button id="btn-edit" class="icon-btn" title="Modifica">&#9998;</button>
   </header>
   <div class="checkout">
+    <p class="muted small">Mostra questo codice alla cassa</p>
     <div id="barcode-box" class="barcode-box">
       <svg id="barcode"></svg>
       <div id="qrbox" class="qrbox hidden"></div>
@@ -61,34 +74,100 @@
   <header class="topbar">
     <button class="icon-btn" data-close="editor">&times;</button>
     <span id="editor-title" class="topbar-title">Nuova carta</span>
-    <button id="btn-save" class="text-btn">Salva</button>
+    <button id="btn-save" class="text-btn">Salva carta</button>
   </header>
   <form id="form" class="form" autocomplete="off">
     <label>Negozio
-      <input id="f-name" list="retailers" placeholder="Es. Esselunga" required>
+      <input id="f-name" list="retailers" placeholder="Es. Conad" required>
       <datalist id="retailers"></datalist>
     </label>
-    <label>Numero della tessera
-      <input id="f-code" inputmode="text" placeholder="Il codice sotto le barre" required>
+    <label>Numero della carta
+      <input id="f-code" inputmode="text" placeholder="Il numero stampato sulla tessera" required>
     </label>
-    <button type="button" id="btn-scan" class="btn">Inquadra il codice con la fotocamera</button>
+    <button type="button" id="btn-scan" class="btn">Scansiona il codice</button>
     <label>Tipo di codice
       <select id="f-format"></select>
     </label>
     <label>Etichetta
-      <input id="f-tag" list="tags-list" placeholder="Spesa, Casa, Lavoro...">
+      <input id="f-tag" list="tags-list" placeholder="Es. Spesa, Casa, Lavoro">
       <datalist id="tags-list"></datalist>
     </label>
-    <label>Nota
+    <label>Nota <span class="opt">facoltativa</span>
       <textarea id="f-note" rows="2" placeholder="Facoltativa"></textarea>
     </label>
     <div class="field">
-      <span class="field-label">Colore</span>
+      <span class="field-label">Colore della carta</span>
       <div id="colors" class="colors"></div>
     </div>
     <p id="form-error" class="error hidden"></p>
     <button type="button" id="btn-delete" class="btn btn-danger hidden">Elimina questa carta</button>
   </form>
+</section>
+
+<!-- IMPOSTAZIONI -->
+<section id="settings" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" data-close="settings">&larr;</button>
+    <span class="topbar-title">Impostazioni</span>
+    <span class="icon-btn" aria-hidden="true"></span>
+  </header>
+  <div class="settings-body">
+
+    <h2 class="group">Aspetto</h2>
+    <button type="button" class="row" id="row-theme">
+      <span class="row-text"><span class="row-title">Tema</span>
+        <span class="row-sub" id="row-theme-sub"></span></span>
+      <span class="row-go">&rsaquo;</span>
+    </button>
+    <button type="button" class="row" id="row-accent">
+      <span class="row-text"><span class="row-title">Colore dell'app</span>
+        <span class="row-sub" id="row-accent-sub"></span></span>
+      <span class="row-go">&rsaquo;</span>
+    </button>
+
+    <h2 class="group">Le tue carte, ovunque</h2>
+    <div class="row static">
+      <span class="row-text"><span class="row-title">Sincronizza le carte</span>
+        <span class="row-sub" id="row-sync-sub"></span></span>
+      <span class="badge on">attiva</span>
+    </div>
+
+    <h2 class="group">Condividi con chi vuoi</h2>
+    <div class="row static">
+      <span class="row-text"><span class="row-title">Collabora</span>
+        <span class="row-sub" id="row-share-sub"></span></span>
+    </div>
+    <p class="muted small">Chi accetta vede le stesse carte dal suo telefono, con
+    il suo account. Se aggiunge o toglie una carta, la vedi anche tu. I codici
+    d'invito si creano dall'app del telefono.</p>
+
+    <h2 class="group">Vicino a te</h2>
+    <div class="row static off">
+      <span class="row-text"><span class="row-title">Notificami vicinanza negozio</span>
+        <span class="row-sub">Quando passi vicino a un negozio di cui hai la carta, il
+        telefono ti avvisa.</span></span>
+      <span class="badge">solo app</span>
+    </div>
+    <p class="muted small">Serve la posizione anche ad app chiusa, che una pagina
+    web non pu&ograve; avere. Si accende dall'app Android, e vale su quel telefono.</p>
+
+    <h2 class="group">Informazioni</h2>
+    <div class="row static">
+      <span class="row-text"><span class="row-title">Privacy</span>
+        <span class="row-sub">Le carte salgono sul tuo account perch&eacute; la
+        sincronizzazione &egrave; il modo in cui questa pagina le legge. Nient'altro
+        esce da qui.</span></span>
+    </div>
+    <a class="row" href="../privacy.html" id="row-privacy">
+      <span class="row-text"><span class="row-title">Come trattiamo i tuoi dati</span></span>
+      <span class="row-go">&rsaquo;</span>
+    </a>
+    <div class="row static">
+      <span class="row-text"><span class="row-title">Versione</span>
+        <span class="row-sub" id="row-version"></span></span>
+    </div>
+
+  </div>
 </section>
 
 <!-- PROFILO -->
@@ -103,16 +182,9 @@
     <p id="profile-name" class="profile-name"></p>
     <p id="profile-mail" class="muted small"></p>
     <p id="sync-state" class="muted small"></p>
-    <button id="btn-settings" class="btn">Impostazioni</button>
-    <div class="card-box">
-      <p class="small"><strong>Cosa non c'&egrave; qui.</strong> L'avviso di vicinanza al negozio, il widget e la
-      luminosit&agrave; automatica funzionano solo nell'app Android: una pagina web non pu&ograve; farli.
-      Tutto il resto &egrave; identico e si allinea da solo con il telefono.</p>
-    </div>
     <button id="btn-logout" class="btn">Esci dall'account</button>
   </div>
 </section>
-
 
 <!-- FOTOCAMERA -->
 <section id="scanner" class="screen hidden">
@@ -124,64 +196,22 @@
   <div class="scan-stage">
     <video id="scan-video" playsinline muted autoplay></video>
     <div class="scan-guide"><span></span></div>
-    <p id="scan-msg" class="scan-msg">Avvicina il codice a barre della tessera.</p>
+    <p id="scan-msg" class="scan-msg">Tieni il codice dentro il riquadro: lo leggo da solo.</p>
   </div>
 </section>
 
-
-<!-- IMPOSTAZIONI -->
-<section id="settings" class="screen hidden">
-  <header class="topbar">
-    <button class="icon-btn" data-close="settings">&larr;</button>
-    <span class="topbar-title">Impostazioni</span>
-    <span class="icon-btn" aria-hidden="true"></span>
-  </header>
-  <div class="settings-body">
-    <h2 class="group">Aspetto</h2>
-
-    <div class="field">
-      <span class="field-label">Tema</span>
-      <div class="segmented" id="set-theme">
-        <button type="button" data-v="system">Come il telefono</button>
-        <button type="button" data-v="light">Chiaro</button>
-        <button type="button" data-v="dark">Scuro</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <span class="field-label">Colore dell'app</span>
-      <div class="colors" id="set-accent"></div>
-    </div>
-
-    <h2 class="group">Le carte</h2>
-
-    <div class="field">
-      <span class="field-label">Come vedere le carte</span>
-      <div class="segmented" id="set-layout">
-        <button type="button" data-v="list">Elenco</button>
-        <button type="button" data-v="two">Due per riga</button>
-        <button type="button" data-v="three">Tre per riga</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <span class="field-label">Ordina le carte</span>
-      <div class="segmented vertical" id="set-sort">
-        <button type="button" data-v="recent">Usate di recente</button>
-        <button type="button" data-v="name">Nome del negozio</button>
-        <button type="button" data-v="added">Aggiunte di recente</button>
-      </div>
-    </div>
-
-    <p class="muted small">Queste scelte valgono su questo dispositivo, come
-    nell'app del telefono: le carte invece restano allineate ovunque.</p>
+<!-- FOGLIO DI SCELTA -->
+<div id="sheet" class="sheet-back hidden">
+  <div class="sheet">
+    <h3 id="sheet-title"></h3>
+    <div id="sheet-body"></div>
   </div>
-</section>
+</div>
 
 <div id="toast" class="toast hidden"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="vendor/jsbarcode.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
