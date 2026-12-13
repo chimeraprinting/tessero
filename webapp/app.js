@@ -13,8 +13,7 @@
 // funzionare anche senza rete, con le carte gia' viste.
 import { initializeApp } from './vendor/firebase-app.js';
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
-  getRedirectResult, onAuthStateChanged, signOut
+  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
 } from './vendor/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentSingleTabManager,
@@ -226,28 +225,42 @@ $('sheet').addEventListener('click', (e) => {
 
 // ---------- accesso ----------
 
-$('btn-login').addEventListener('click', async () => {
+// Solo finestra a comparsa, mai il passaggio su pagina intera.
+//
+// Il passaggio su pagina intera (signInWithRedirect) torna indietro passando
+// da tessero-12824.firebaseapp.com, che e' un dominio diverso dal nostro:
+// Safari tiene separata la memoria dei due domini e l'accesso si perde per
+// strada, con la pagina bianca "missing initial state". Qui non si puo'
+// aggiustare, quindi non si usa.
+//
+// La finestra a comparsa va aperta nell'istante del tocco: ogni attesa prima
+// la fa scambiare per una finestra non voluta e Safari la blocca. Per questo
+// Firebase viene svegliato all'avvio, e il gestore del tocco non aspetta nulla.
+auth.authStateReady().catch(() => {});
+
+const SPIEGA_ACCESSO = {
+  'auth/popup-blocked':
+    'Safari ha bloccato la finestra dell\'accesso. Tocca di nuovo "Accedi con Google": se non si apre, apri questo indirizzo in Safari invece che dall\'icona sulla schermata Home.',
+  'auth/popup-closed-by-user':
+    'Hai chiuso la finestra prima di finire. Tocca di nuovo "Accedi con Google".',
+  'auth/cancelled-popup-request':
+    'Hai toccato due volte: riprova con un tocco solo.',
+  'auth/network-request-failed':
+    'Per il primo accesso serve la rete. Dopo, le carte si vedono anche senza.',
+  'auth/unauthorized-domain':
+    'Questo indirizzo non e\' ancora autorizzato per l\'accesso. Scrivimelo e lo sistemo.',
+  'auth/operation-not-supported-in-this-environment':
+    'Questo browser non apre la finestra dell\'accesso. Prova con Safari.'
+};
+
+$('btn-login').addEventListener('click', () => {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (e) {
-    // Su iPhone, con l'app aggiunta alla schermata Home, la finestra a comparsa
-    // spesso non si apre: si riparte con il passaggio su pagina intera.
-    if (['auth/popup-blocked', 'auth/popup-closed-by-user',
-         'auth/cancelled-popup-request', 'auth/operation-not-supported-in-this-environment']
-        .includes(e.code)) {
-      await signInWithRedirect(auth, provider);
-    } else if (e.code === 'auth/network-request-failed') {
-      $('login-note').textContent = 'Per il primo accesso serve la rete. Poi le carte si vedono anche offline.';
-    } else {
-      $('login-note').textContent = 'Accesso non riuscito: ' + (e.code || e.message);
-    }
-  }
-});
-
-getRedirectResult(auth).catch((e) => {
-  $('login-note').textContent = 'Accesso non riuscito: ' + (e.code || e.message);
+  $('login-note').textContent = 'Apro la finestra di Google...';
+  signInWithPopup(auth, provider).catch((e) => {
+    $('login-note').textContent =
+      SPIEGA_ACCESSO[e.code] || ('Accesso non riuscito: ' + (e.code || e.message));
+  });
 });
 
 $('btn-logout').addEventListener('click', async () => {

@@ -53,13 +53,17 @@ body {
   overscroll-behavior-y: none;
 }
 .hidden { display: none !important; }
+
+@media all and (display-mode: standalone) {
+  .screen { padding-top: max(calc(var(--safe-top) + 8px), 58px); }
+}
 .muted { color: var(--text2); }
 .small { font-size: 13px; }
 
 .screen {
   position: fixed; inset: 0;
   display: flex; flex-direction: column;
-  padding-top: var(--safe-top);
+  padding-top: calc(var(--safe-top) + 8px);
   background: var(--canvas);
   overflow: hidden;
 }
@@ -67,7 +71,7 @@ body {
 /* Barra in alto */
 .topbar {
   display: flex; align-items: center; gap: 6px;
-  padding: 6px 10px 6px 16px; min-height: 56px;
+  padding: 4px 10px 8px 16px; min-height: 52px;
 }
 #card .topbar, #editor .topbar, #settings .topbar,
 #profile .topbar, #scanner .topbar { border-bottom: 1px solid var(--line); gap: 10px; }
@@ -135,11 +139,12 @@ body {
 .grid.l-list { grid-template-columns: 1fr; }
 
 .tile {
-  border: 0; text-align: left; cursor: pointer;
+  border: 0; text-align: left; cursor: pointer; min-width: 0;
   border-radius: var(--radius); padding: 14px; min-height: 108px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
   box-shadow: 0 1px 3px rgba(0,0,0,.18);
 }
+.tile > * { min-width: 0; max-width: 100%; }
 .tile .logo { height: 26px; max-width: 80%; object-fit: contain; object-position: left; }
 .tile .tname { font-weight: 700; font-size: 15px; line-height: 1.2;
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -151,7 +156,9 @@ body {
 }
 
 /* Con tre per riga la carta e' stretta: l'etichetta non ci sta. */
-.grid.l-three .tile { min-height: 92px; padding: 11px; }
+.grid.l-three { gap: 8px; padding-left: 10px; padding-right: 10px; }
+.grid.l-three .tile { min-height: 92px; padding: 10px; }
+.grid.l-three .tile .tcode { font-size: 10.5px; letter-spacing: 0; }
 .grid.l-three .tile .pill { display: none; }
 .grid.l-three .tile .tname { font-size: 13px; }
 .grid.l-three .tile .logo { height: 20px; }

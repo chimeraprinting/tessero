@@ -7,7 +7,7 @@
 //    la prima volta che lo si vede, e dopo si legge da la'.
 // Le chiamate a Google (accesso e database) non si toccano: ci pensa Firestore,
 // che tiene la sua copia locale delle carte e riallinea quando torna la rete.
-const CACHE = 'tessero-web-3';
+const CACHE = 'tessero-web-4';
 
 const GUSCIO = [
   './',
